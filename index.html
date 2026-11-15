@@ -1,104 +1,555 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-pal="d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flinkfixer – Handwerker am Bodensee</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;800&display=swap">
+<title>Flinkfixer – Handwerker in Radolfzell &amp; Konstanz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;800&family=Vazirmatn:wght@400;500;700;800&display=swap">
 <style>
-:root{--g1:#0b2f26;--g2:#14503f;--am:#f59e0b;--mint:#7fe0c0;--cream:#fbf7ef;--ink:#22313f;
---hd:"Sora","DM Sans",system-ui,sans-serif;--bd:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
-body{background:var(--g1);color:#fff;font:16px/1.55 var(--bd);height:600vh}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
-header{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
-.logo{font:800 1.3rem var(--hd);text-decoration:none;color:#fff}.logo b{color:var(--am)}
-.hc{background:var(--am);color:var(--ink);font-weight:700;font-size:.85rem;text-decoration:none;padding:8px 14px;border-radius:999px}
-.sec{position:fixed;left:50%;top:50%;z-index:10;width:min(90vw,600px);transform:translate(-50%,-50%);padding:26px 24px;border-radius:26px;background:rgba(8,36,28,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(245,158,11,.35);box-shadow:0 20px 60px #0007;opacity:0;pointer-events:none;will-change:opacity,transform}
-.tag{font:700 .72rem var(--bd);letter-spacing:.16em;text-transform:uppercase;color:var(--am);margin-bottom:10px}
-h1,h2{font-family:var(--hd);font-weight:800;line-height:1.12;letter-spacing:-.02em;color:var(--cream)}
-h1{font-size:clamp(1.7rem,6.4vw,2.7rem);margin-bottom:12px}
-h2{font-size:clamp(1.4rem,5vw,2rem);margin-bottom:12px}
-.sec p{color:#d7e7e1;margin-bottom:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 22px;margin:0 8px 8px 0;font:700 .9rem var(--bd);text-decoration:none;background:var(--am);color:var(--ink)}
-.btn.g{background:#1fa855;color:#fff}.btn.o{background:transparent;border:1.5px solid #ffffff88;color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{border:1px solid #ffffff44;background:#ffffff14;border-radius:999px;padding:7px 13px;font-weight:600;font-size:.92rem}
-.steps{display:grid;gap:12px}.steps div{display:flex;gap:14px;align-items:flex-start}
-.steps b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--am);color:var(--ink);display:grid;place-items:center;font:800 1rem var(--hd)}
-.steps span{color:#c4d8d1}
-.why{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.why div{background:#ffffff12;border:1px solid #ffffff30;border-radius:14px;padding:12px;font-weight:700}
-.why small{display:block;font-weight:400;color:#c4d8d1}
-#bar{position:fixed;right:0;top:0;width:3px;height:0;background:var(--am);z-index:60}
-#hint{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;font:500 .78rem var(--bd);letter-spacing:.14em;text-transform:uppercase;color:#ffffffcc;transition:opacity .4s}
-#cbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#0b2f26d9;backdrop-filter:blur(8px)}
-.cb{flex:1;max-width:400px;text-align:center;padding:13px;border-radius:999px;font:700 1rem var(--bd);text-decoration:none}
-.cb.call{background:var(--am);color:var(--ink)}.cb.wa{background:#1fa855;color:#fff}
-/* Fallback ohne WebGL */
-.nogl body{height:auto;padding:80px 16px 110px;background:linear-gradient(160deg,var(--g2),var(--g1))}
-.nogl #gl,.nogl #hint,.nogl #bar{display:none}
-.nogl .sec{position:relative;left:auto;top:auto;transform:none;opacity:1;pointer-events:auto;margin:0 auto 18px}
+:root{--bg:#fff7ec;--surface:#ffffff;--ink:#1c2541;--muted:#5d6678;--lake:#1c2541;--lake2:#111833;--copper:#ff7a1a;--sun:#ffc24a;--onacc:#1c2541;--line:#ecdcc4;--blue:#1f5fd6;--ok:#17795a;--bad:#b3341f;
+--hd:"Sora","DM Sans",system-ui,sans-serif;--bd:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-pal="d"]{--bg:#fbf7ef;--surface:#ffffff;--ink:#22313f;--muted:#5f6b78;--lake:#1f6f5c;--lake2:#14503f;--copper:#f59e0b;--sun:#ffd166;--onacc:#22313f;--line:#e8e0cd}
+@media (prefers-color-scheme:light){:root[data-pal="d"] .hero{color:var(--ink);background:radial-gradient(circle at 88% 12%,#ffd16688,transparent 40%),linear-gradient(135deg,#fff1d6,#e3f3ec)}:root[data-pal="d"] .hero .tag{color:var(--lake)}:root[data-pal="d"] .hero .btn.ghost{color:var(--ink);border-color:var(--ink)}:root[data-pal="d"] .art .fw{stroke:#d9cfb8;stroke-width:3}}
+:root[data-pal="b"]{--bg:#effaf7;--ink:#0b3037;--lake:#0b6e73;--lake2:#07494d;--copper:#ff5c4d;--sun:#ffd166;--line:#cfe8e2;--onacc:#0b3037}
+:root[data-pal="c"]{--bg:#f1f5ff;--ink:#0d1f55;--lake:#2347d9;--lake2:#13298f;--copper:#ffb400;--sun:#ffd54f;--line:#d3dcf5;--onacc:#0d1f55}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a20;--surface:#12262e;--ink:#ece6d6;--muted:#9fb0b3;--lake:#0a3844;--lake2:#06242c;--line:#264049;--ok:#4cc29a;--bad:#ff8f7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1a20;--surface:#12262e;--ink:#ece6d6;--muted:#9fb0b3;--lake:#0a3844;--lake2:#06242c;--line:#264049;--ok:#4cc29a;--bad:#ff8f7a;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--lake2);z-index:30}
+a{color:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:var(--lake2);color:#f4efe4;border-bottom:3px solid var(--copper)}
+.bar{max-width:1120px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:800 1.35rem var(--hd);text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--copper);font-weight:800}
+.mark{width:28px;height:28px;background:var(--copper);display:grid;place-items:center;transform:rotate(45deg);border-radius:3px}
+.mark svg{transform:rotate(-45deg);width:16px;height:16px;fill:#fff}
+select.h{background:transparent;color:#f4efe4;border:1px solid #f4efe44d;border-radius:3px;padding:6px 8px;font:500 .85rem var(--bd)}
+select.h option{color:#14303a;background:#fff}
+nav{order:5;width:100%;display:flex;gap:2px;overflow-x:auto}
+nav a{color:#f4efe4;text-decoration:none;padding:6px 10px;font-size:.85rem;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--copper)}
+.sp{flex:1}
+.callb{display:flex;align-items:center;gap:6px;background:var(--copper);color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;padding:8px 12px;border-radius:3px}
+@media(min-width:900px){nav{order:0;width:auto;margin-inline-start:12px}}
+main{max-width:1120px;margin:auto;padding:0 16px 100px}
+.hero{position:relative;overflow:hidden;margin-top:16px;padding:40px 24px 34px;color:#f4efe4;background:
+linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#ffffff0d 1px,transparent 1px) 0 0/32px 32px,linear-gradient(160deg,var(--lake),var(--lake2));border-radius:3px;border-bottom:6px solid var(--copper)}
+.hero::after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:200px;height:200px;border:2px solid #d4622a88;transform:rotate(45deg)}
+.tag{font:500 .72rem var(--bd);letter-spacing:.14em;text-transform:uppercase;color:#e9a77f;margin:0 0 12px}
+.hero h1{position:relative;margin:0 0 10px;font:800 clamp(1.7rem,5vw,2.9rem)/1.12 var(--hd);letter-spacing:-.02em;max-width:18em}
+.hero p.s{position:relative;margin:0 0 22px;opacity:.85;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:3px;padding:12px 20px;font:700 .9rem var(--bd);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-decoration:none;color:#fff;background:var(--copper);margin:0 8px 8px 0}
+.btn.ghost{background:transparent;border:1.5px solid #f4efe4;color:#f4efe4}
+.btn.lake{background:var(--lake)}
+.towns{margin-top:0;background:var(--surface);border:1px solid var(--line);border-top:0;padding:10px 16px;font:600 .8rem var(--bd);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);overflow-x:auto;white-space:nowrap}
+.towns i{color:var(--copper);font-style:normal;margin:0 10px}
+section{margin-top:40px}
+h2{margin:0 0 14px;font:800 1.55rem var(--hd);letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:20px;box-shadow:4px 4px 0 var(--line)}
+.why{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.why div{border-top:4px solid var(--copper);padding-top:10px}
+.why span{font:800 2.6rem/1 var(--hd);color:var(--lake);opacity:.25;display:block}
+.why b{font:700 1.1rem var(--hd)}
+.row{display:flex;gap:8px}.row input{flex:1}
+form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+label{display:grid;gap:5px;font:600 .78rem var(--bd);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.full{grid-column:1/-1}
+input,textarea,select.f{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-bottom:2px solid var(--lake);border-radius:3px;padding:11px;font:400 1rem var(--bd);text-transform:none;letter-spacing:0}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--copper);outline-offset:1px}
+.msg{display:none;margin-top:10px;padding:10px 12px;border-inline-start:4px solid var(--lake);background:var(--bg)}
+.msg.show{display:block}.ok{border-color:var(--ok);color:var(--ok)}.bad{border-color:var(--bad);color:var(--bad)}
+.pt{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:800px){.pt{grid-template-columns:1fr 2fr}}
+.pt .v{background:var(--lake);color:#f4efe4;padding:20px;border-radius:3px}
+.pt .v h2{color:#fff}
+footer{background:var(--lake2);color:#c9d3d2;padding:26px 16px 34px;text-align:center;font-size:.88rem;border-top:3px solid var(--copper)}
+footer a{margin:0 10px;text-decoration:none;border-bottom:1px solid #ffffff44}
+#fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40}
+#fabBtn{width:60px;height:60px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px #0006}
+#fabBtn .i{width:28px;height:28px}
+#panel{display:none;position:absolute;inset-inline-end:0;bottom:72px;width:min(330px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 12px 30px #0006}
+#panel.open{display:block}
+.ph{background:var(--blue);color:#fff;padding:14px 16px;font:700 1.05rem var(--hd)}
+.ph small{display:block;font:400 .75rem var(--bd);opacity:.85;margin-top:2px}
+.act{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:600 .95rem var(--bd);text-decoration:none;cursor:pointer;text-align:start}
+.act:hover{background:var(--bg)}
+.act .i{color:var(--blue)}.act.w .i{color:#1fa855}
+#ctl{display:none;gap:8px;padding:12px 16px}
+#ctl.on{display:flex}
+#ctl button{flex:1;padding:9px;border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .85rem var(--bd);cursor:pointer}
+#ctl .end{background:var(--bad);color:#fff;border-color:var(--bad)}
+.st{padding:0 16px 12px;font-size:.78rem;color:var(--muted);display:none}
+.st.on{display:block}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#98a2b3;margin-inline-end:6px}
+.dot.live{background:var(--ok)}.dot.wait{background:var(--copper)}
+.fa{fill:var(--copper)}.fb{fill:var(--lake)}.fw{fill:#fff}.fs{fill:var(--sun)}.sa{fill:none;stroke:var(--copper);stroke-width:5;stroke-linecap:round}.sb{fill:none;stroke:var(--lake);stroke-width:5;stroke-linecap:round}
+.btn{color:var(--onacc);border-radius:999px}.btn.lake{background:var(--lake);color:#fff}.btn.ghost{color:#fff}
+.callb{color:var(--onacc);border-radius:999px}
+.hero{display:grid;gap:12px;grid-template-columns:1fr;align-items:center;border-radius:28px;padding:32px 24px;border-bottom:0;background:radial-gradient(circle at 85% 15%,color-mix(in srgb,var(--copper) 45%,transparent),transparent 42%),linear-gradient(135deg,var(--lake),var(--lake2))}
+.hero::after{display:none}.ht{position:relative}
+@media(min-width:800px){.hero{grid-template-columns:1.1fr .9fr;padding:48px}}
+.art svg{width:100%;height:auto;max-height:330px;display:block}
+.card,.pt .v,.why div,.sv div{border-radius:20px}
+.card{box-shadow:0 10px 30px #0000001a}
+.why div{background:var(--surface);border:1px solid var(--line);padding:16px}
+.why span{color:var(--copper);opacity:1}
+input,textarea,select.f{border:1.5px solid var(--line);border-radius:12px}
+.towns{border-radius:0 0 20px 20px}.msg{border-radius:10px}
+.sv{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.sv div{background:var(--surface);border:1px solid var(--line);padding:18px 10px;text-align:center;font:700 .95rem var(--hd)}
+.sv svg{width:84px;height:84px;padding:14px;border-radius:50%;background:color-mix(in srgb,var(--copper) 18%,transparent);display:block;margin:0 auto 10px}
+.cats{display:flex;flex-wrap:wrap;gap:8px 18px}.chk{display:flex;flex-direction:row;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-weight:500;font-size:.9rem;color:var(--ink)}.chk input{width:auto}
+.ac{position:relative;flex:1}.ac input{width:100%}
+#ac{position:absolute;z-index:6;inset-inline:0;top:100%;margin:4px 0 0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;max-height:220px;overflow:auto;box-shadow:0 10px 24px #0003}
+#ac li{padding:10px 14px;cursor:pointer;font-weight:500}#ac li:hover{background:var(--bg)}
+.row3{display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr;margin-top:14px}
+.sv div{cursor:pointer;transition:transform .15s,border-color .15s}.sv div:hover{transform:translateY(-4px);border-color:var(--copper)}.sv div:focus-visible{outline:2px solid var(--copper)}
+.pal{display:flex;gap:6px}.pal button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer}
+#cbar{position:fixed;inset-inline:0;bottom:0;z-index:35;display:flex;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px #0002}
+.cb{flex:1;max-width:420px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:999px;font:700 1rem var(--bd);text-decoration:none}
+.cb.call{background:var(--copper);color:var(--onacc)}.cb.wa{background:#1fa855;color:#fff}
+main{padding-bottom:90px}footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+#fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+
+#chatBox{display:none;padding:10px 12px 12px}
+#chatBox.on{display:block}
+#chatLog{max-height:240px;min-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 10px}
+.bm{max-width:88%;padding:8px 12px;border-radius:14px;font-size:.92rem;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.bm.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.bm.u{align-self:flex-end;background:var(--blue);color:#fff}
+.bm.s{align-self:center;background:transparent;color:var(--muted);font-size:.8rem;text-align:center}
+#chatRow{display:flex;gap:6px}
+#chatIn{flex:1;min-width:0}
+#chatSend{border:0;border-radius:12px;background:var(--blue);color:#fff;padding:0 14px;font:700 .9rem var(--bd);cursor:pointer}
+#chatSend:disabled{opacity:.5;cursor:default}
+#chatBack{margin-top:8px;border:0;background:transparent;color:var(--muted);font:600 .8rem var(--bd);cursor:pointer;padding:4px 0}
+.hide{display:none!important}
+
+.hp{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;border:0!important;opacity:0!important;overflow:hidden;pointer-events:none}
+:root[dir="rtl"]{--hd:"Vazirmatn","Sora",system-ui,sans-serif;--bd:"Vazirmatn","DM Sans",system-ui,sans-serif}
+:root[dir="rtl"] *{letter-spacing:0!important}
+button.callb{border:0;cursor:pointer;font-family:var(--bd);line-height:1.2}
+.logo{direction:ltr}
+#tsBox{display:flex;justify-content:center}
+#tsBox:empty{display:none}
+
+/* ===== 3D-Tunnel-Hintergrund ===== */
+html{background:#0b2f26}
+body{background:transparent}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+main>section:not(.card):not(.pt)>h2{color:#fbf7ef}
+:root[data-pal="d"] .hero{color:#fff;background:rgba(8,36,28,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(245,158,11,.35)}
+:root[data-pal="d"] .hero .tag{color:var(--copper)}
+:root[data-pal="d"] .hero .btn.ghost{color:#fff;border-color:#fff}
+/* ===== Untere Leiste: Chat + Anruf mit KI-Agent ===== */
+#cbar{background:rgba(11,47,38,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid rgba(245,158,11,.35)}
+button.cb{border:0;cursor:pointer}
+.cb.chat{background:var(--blue);color:#fff}
+.cb.agent{background:var(--copper);color:var(--onacc)}
+#fabBtn{display:none}
+#fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#panel{bottom:0}
+.nogl #gl{display:none}
+.nogl html,html.nogl{background:linear-gradient(160deg,#14503f,#0b2f26)}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
-<header><a class="logo" href="#">Flink<b>fixer</b></a><a class="hc" href="tel:+4915212497588">Anrufen</a></header>
-<div id="bar"></div><div id="hint">Scrollen ↓</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bub" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8c0 4 3 7 7 7l1-2-2-1-1 1c-1-.4-2-1.400-2.500-2.500l1-1-1-2z"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+</defs></svg>
 
-<section class="sec">
-<p class="tag">Radolfzell · Konstanz · Bodensee</p>
-<h1>Der Handwerker, der Ihr Problem flink löst.</h1>
-<p>Geprüfte Profis in Ihrer Nähe – schnelle Antwort, faire Preise, einfach online anfragen.</p>
-<a class="btn" href="FORM">Angebot anfragen</a><a class="btn g" href="WA" data-wa>WhatsApp schreiben</a>
+<header><div class="bar">
+<a class="logo" href="#top"><span class="mark"><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg></span>Flink<b>fixer</b></a>
+<select class="h" id="city" aria-label="Region"><option>Radolfzell</option><option>Konstanz</option><option>Singen</option><option>Stockach</option><option>Engen</option><option>Gottmadingen</option><option>Allensbach</option><option>Hilzingen</option><option>Steißlingen</option><option>Reichenau</option><option>Tengen</option><option>Öhningen</option><option>Gaienhofen</option><option>Moos</option><option>Volkertshausen</option><option>Aach</option><option>Orsingen-Nenzingen</option><option>Eigeltingen</option><option>Mühlhausen-Ehingen</option><option>Bodman-Ludwigshafen</option><option>Büsingen</option><option>Bodensee</option></select>
+<span class="sp"></span>
+<select class="h" id="lang" aria-label="Sprache / Language"></select>
+
+<button class="callb" id="hdrHelp" type="button" aria-haspopup="dialog"><svg class="i"><use href="#tel"/></svg><span data-i="4"></span></button>
+<nav><a href="#anfrage" data-i="0"></a><a href="#partner" data-i="1"></a><a href="#" id="navAi" data-i="2"></a><a href="#anfrage" data-i="3"></a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="ht">
+<p class="tag">Bodensee · 47.74° N · 8.97° E</p>
+<h1 data-i="5"></h1>
+<p class="s" data-i="6"></p>
+<a class="btn" href="#anfrage" data-i="3"></a><a class="btn ghost" id="waHero" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg><span data-i="7"></span></a></div>
+<div class="art"><svg viewBox="0 0 360 300" aria-hidden="true"><circle class="fs" cx="290" cy="60" r="38"/><rect class="fw" opacity=".18" x="20" y="250" width="320" height="10" rx="5"/><rect class="fb" x="215" y="75" width="22" height="50"/><rect class="fw" x="70" y="130" width="190" height="120" rx="6"/><path class="fa" d="M55 138 165 62 275 138z"/><rect class="fb" x="140" y="180" width="50" height="70" rx="4"/><rect class="fs" x="90" y="160" width="34" height="34" rx="4"/><rect class="fs" x="206" y="160" width="34" height="34" rx="4"/><g transform="rotate(30 300 230)"><rect class="fs" x="292" y="170" width="16" height="90" rx="6"/><rect class="fa" x="270" y="152" width="60" height="26" rx="6"/></g><g transform="rotate(-20 50 230)"><rect class="fa" x="15" y="170" width="70" height="22" rx="8"/><rect class="fw" x="47" y="196" width="6" height="30"/><rect class="fs" x="41" y="226" width="18" height="40" rx="6"/></g></svg></div>
+</div>
+<div class="towns">Radolfzell<i>/</i>Konstanz<i>/</i>Singen<i>/</i>Stockach<i>/</i>Überlingen<i>/</i>Friedrichshafen</div>
+
+<section class="card">
+<h2 data-i="8"></h2>
+<div class="row"><div class="ac"><input id="plz" inputmode="numeric" maxlength="5" placeholder="78315" aria-label="PLZ" autocomplete="off"><ul id="ac" hidden></ul></div><button class="btn lake" id="plzBtn" type="button" data-i="9" style="margin:0"></button></div>
+<div class="row3"><label><span data-f="0"></span><input id="sn" autocomplete="address-line1"></label><label><span data-f="1"></span><input id="hn"></label><label><span data-f="2"></span><input id="fl"></label></div>
+<div class="msg" id="plzMsg"></div>
 </section>
 
-<section class="sec">
-<p class="tag">Leistungen</p><h2>Alles rund ums Haus</h2>
-<div class="chips"><span>Maler &amp; Trockenbau</span><span>Bodenbeläge</span><span>Elektro</span><span>Sanitär</span><span>Entrümpelung &amp; Umzug</span><span>Instandhaltung</span></div>
-</section>
-
-<section class="sec">
-<p class="tag">So funktioniert’s</p><h2>In drei Schritten zum Handwerker</h2>
-<div class="steps">
-<div><b>1</b><div><strong>Anfrage stellen</strong><br><span>Problem kurz beschreiben, Foto anhängen.</span></div></div>
-<div><b>2</b><div><strong>Wir melden uns</strong><br><span>Ein geprüfter Handwerker aus Ihrer Region antwortet schnell.</span></div></div>
-<div><b>3</b><div><strong>Erledigt</strong><br><span>Termin, faires Angebot, saubere Arbeit.</span></div></div>
+<section>
+<h2 data-i="0"></h2>
+<div class="sv">
+<div><svg viewBox="0 0 64 64"><rect class="fa" x="8" y="10" width="40" height="16" rx="6"/><path class="sb" d="M48 18h6v14H30v8"/><rect class="fb" x="26" y="40" width="8" height="18" rx="3"/></svg><span data-s="0"></span></div>
+<div><svg viewBox="0 0 64 64"><rect class="fa" x="6" y="12" width="52" height="12" rx="3"/><rect class="fb" x="6" y="26" width="52" height="12" rx="3"/><rect class="fs" x="6" y="40" width="52" height="12" rx="3"/><path d="M26 12v12M42 26v12M20 40v12" stroke="#fff" stroke-width="2"/></svg><span data-s="1"></span></div>
+<div><svg viewBox="0 0 64 64"><path class="fa" d="M36 6 14 36h14l-4 22 26-32H36z"/></svg><span data-s="2"></span></div>
+<div><svg viewBox="0 0 64 64"><path class="sb" d="M10 22h24a10 10 0 0 1 10 10v6"/><rect class="fb" x="6" y="16" width="12" height="12" rx="3"/><path class="fa" d="M44 44c-4 6-6 9-6 11a6 6 0 0 0 12 0c0-2-2-5-6-11z"/></svg><span data-s="3"></span></div>
+<div><svg viewBox="0 0 64 64"><rect class="fa" x="4" y="18" width="34" height="26" rx="3"/><path class="fb" d="M40 26h12l8 10v8H40z"/><circle class="fs" cx="16" cy="46" r="7"/><circle class="fb" cx="16" cy="46" r="3"/><circle class="fs" cx="48" cy="46" r="7"/><circle class="fb" cx="48" cy="46" r="3"/></svg><span data-s="4"></span></div>
+<div><svg viewBox="0 0 64 64"><path class="sb" d="M16 48 38 26"/><circle class="fa" cx="42" cy="22" r="12"/><circle class="fs" cx="42" cy="22" r="4"/></svg><span data-s="5"></span></div>
 </div>
 </section>
 
-<section class="sec">
-<p class="tag">Warum Flinkfixer</p><h2>Darauf können Sie sich verlassen</h2>
+<section>
+<h2 data-i="10"></h2>
 <div class="why">
-<div>Geprüfte Profis<small>Vor Aufnahme verifiziert</small></div><div>Schnelle Antwort<small>Auch bei Notfällen</small></div>
-<div>Faire Preise<small>Transparent, ohne Überraschung</small></div><div>Einfach online<small>Anfrage in wenigen Minuten</small></div>
+<div><span>01</span><b data-i="11"></b></div><div><span>02</span><b data-i="12"></b></div><div><span>03</span><b data-i="13"></b></div><div><span>04</span><b data-i="14"></b></div>
 </div>
 </section>
 
-<section class="sec">
-<p class="tag">Los geht’s</p><h2>Ihr Handwerker ist nur eine Nachricht entfernt.</h2>
-<a class="btn" href="FORM">Angebot anfragen</a><a class="btn g" href="WA" data-wa>WhatsApp</a><a class="btn o" href="tel:+4915212497588">Anrufen</a>
-<p style="margin:10px 0 0;font-size:.9rem">Sie sind Handwerker? <a href="PARTNER" style="color:var(--am)">Werden Sie Flinkfixer-Partner</a></p>
+<section id="anfrage" class="card">
+<h2 data-i="15"></h2>
+<form id="leadForm">
+<label><span data-i="16"></span><input name="name" required autocomplete="name"></label>
+<label><span data-i="17"></span><input name="phone" type="tel" required autocomplete="tel"></label>
+<label><span data-i="18"></span><input name="email" type="email" required autocomplete="email"></label>
+<label><span data-f="3"></span><input name="street" required autocomplete="street-address"></label>
+<label><span data-f="2"></span><input name="floor"></label>
+<label>PLZ<input name="zip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required></label>
+<label>Service<select class="f" name="cat"><option>Maler &amp; Trockenbau</option><option>Bodenbeläge</option><option>Elektroarbeiten</option><option>Sanitär &amp; Armaturen</option><option>Entrümpelung / Umzug</option><option>Instandhaltung</option></select></label>
+<label>Dringlichkeit<select class="f" name="urg"><option>Notfall</option><option>Innerhalb 1 Woche</option><option>Flexibel</option></select></label>
+<label>Kontakt<select class="f" name="contact"><option>Telefon</option><option>WhatsApp</option><option>E-Mail</option></select></label>
+<label class="full"><span data-i="19"></span><textarea name="desc" rows="4" required></textarea></label>
+<label class="full">Fotos (max. 5, je 10 MB)<input type="file" id="files" name="files" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" multiple></label>
+<div class="full"><div class="msg" id="fileMsg"></div></div>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+<label class="full" style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:400;font-size:.9rem"><input type="checkbox" name="privacy" required style="width:auto;margin-top:4px"><span>Ich habe die <a href="#">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten einverstanden.</span></label>
+<div class="full"><button class="btn" type="submit" data-i="20"></button><div class="msg" id="leadMsg"></div></div>
+</form>
 </section>
 
-<div id="cbar"><a class="cb call" href="tel:+4915212497588">Anrufen</a><a class="cb wa" href="WA" data-wa>WhatsApp</a></div>
+<section id="partner" class="pt">
+<div class="v"><h2 data-i="21"></h2><p data-i="22"></p></div>
+<div class="card">
+<form id="partnerForm">
+<label>Firma / Name<input name="biz" required></label>
+<label>Steuer-Nr. / Gewerbeanmeldung<input name="tax" required></label>
+<label><span data-i="17"></span><input name="phone" type="tel" required></label>
+<label><span data-i="18"></span><input name="email" type="email" required></label>
+<label>PLZ<input name="zips" placeholder="78315, 78462" required></label>
+<label>Jahre / Years<input name="years" type="number" min="0" max="60" required></label>
+<label class="full">Skills<textarea name="skills" rows="3" required></textarea></label>
+<div class="full"><div class="cats"><label class="chk"><input type="checkbox" name="cats" value="painting-drywall"><span data-s="0"></span></label><label class="chk"><input type="checkbox" name="cats" value="flooring"><span data-s="1"></span></label><label class="chk"><input type="checkbox" name="cats" value="electrical"><span data-s="2"></span></label><label class="chk"><input type="checkbox" name="cats" value="plumbing"><span data-s="3"></span></label><label class="chk"><input type="checkbox" name="cats" value="clearance-moving"><span data-s="4"></span></label><label class="chk"><input type="checkbox" name="cats" value="maintenance"><span data-s="5"></span></label></div></div>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+<label class="full chk" style="align-items:flex-start;font-size:.9rem"><input type="checkbox" name="privacy" required style="margin-top:4px"><span>Ich habe die <a href="#">Datenschutzerklärung</a> gelesen und bin einverstanden.</span></label>
+<div class="full"><button class="btn lake" type="submit" data-i="23"></button><div class="msg" id="partnerMsg"></div></div>
+</form>
+</div>
+</section>
+</main>
 
+<footer>
+<p>© 2026 Flinkfixer · Radolfzell am Bodensee</p>
+<a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB Kunden</a><a href="#">AGB Partner</a>
+</footer>
+
+<div id="cbar"><button class="cb chat" id="barChat" type="button"><svg class="i"><use href="#bub"/></svg><span data-w="chat"></span></button><button class="cb agent" id="barCall" type="button"><svg class="i"><use href="#mic"/></svg><span data-w="agent"></span></button></div>
+<div id="fab">
+<div id="panel" role="dialog">
+<div class="ph"><span data-i="24"></span><small>Flinkfixer</small></div>
+<div id="tsBox"></div>
+<button class="act" id="chatOpen" type="button"><svg class="i"><use href="#bub"/></svg><span data-w="chat"></span></button>
+<button class="act" id="callBtn" type="button"><svg class="i"><use href="#mic"/></svg><span data-i="25"></span></button>
+<div class="st" id="st"><span class="dot" id="dot"></span><span id="status"></span></div>
+<div id="ctl"><button id="muteBtn" type="button" data-i="28"></button><button class="end" id="endBtn" type="button" data-i="29"></button></div>
+<div id="chatBox"><div id="chatLog" aria-live="polite"></div><div id="chatRow"><input id="chatIn" maxlength="500" autocomplete="off"><button id="chatSend" type="button" data-w="send"></button></div><button id="chatBack" type="button" data-w="back"></button></div>
+<a class="act w" id="waPanel" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg><span data-i="26"></span></a>
+<a class="act" href="tel:+4915212497588"><svg class="i"><use href="#tel"/></svg><span data-i="27"></span></a>
+</div>
+<button id="fabBtn" type="button" aria-label="Chat"><svg class="i"><use href="#bub"/></svg></button>
+</div>
+
+<script>
+const CONFIG={phone:"+4915212497588",agentId:"YOUR_RETELL_AGENT_ID"};
+const $=s=>document.querySelector(s);
+const names={de:"Deutsch",en:"English",tr:"Türkçe",ar:"العربية",fa:"فارسی",ru:"Русский",uk:"Українська",pl:"Polski",ro:"Română",it:"Italiano",bg:"Български"};
+const RTL=["ar","fa"];
+const L={
+de:"Handwerker finden|Flinkfixer werden|KI-Assistent|Angebot anfragen|Anrufen|Top-bewertete Handwerker-Dienste in Radolfzell, Konstanz und am Bodensee|Bald auch in Ihrer Stadt|WhatsApp schreiben|Servicegebiet prüfen|Prüfen|Warum Flinkfixer?|Geprüfte Profis|Schnelle Antwort|Faire Preise|Einfach online|Kostenlos Angebot anfragen|Name|Telefon|E-Mail|Beschreibung|Anfrage senden|Werden Sie Partner|Regelmäßige Aufträge, flexible Zeiten, transparente Auszahlung, mehr Kunden in Ihrer Stadt.|Bewerben|Wie können wir helfen?|Mit KI-Assistent sprechen|WhatsApp|Direkt anrufen|Stumm|Beenden",
+en:"Find a handyman|Become a Flinkfixer|AI assistant|Request a quote|Call|Top-rated handyman services in Radolfzell, Konstanz and around Lake Constance|Coming soon to your city|Write on WhatsApp|Check service area|Check|Why Flinkfixer?|Vetted professionals|Fast response|Fair prices|Easy online|Request a free quote|Name|Phone|Email|Description|Send request|Become a partner|Steady local jobs, flexible hours, transparent payouts, more clients in your city.|Apply|How can we help?|Talk to the AI assistant|WhatsApp|Call directly|Mute|End",
+tr:"Usta bul|Flinkfixer ol|Yapay zeka asistanı|Teklif iste|Ara|Radolfzell, Konstanz ve Bodensee çevresinde en yüksek puanlı usta hizmetleri|Yakında şehrinizde|WhatsApp’tan yazın|Hizmet bölgesini kontrol edin|Kontrol|Neden Flinkfixer?|Doğrulanmış ustalar|Hızlı dönüş|Adil fiyatlar|Kolay online|Ücretsiz teklif isteyin|Ad soyad|Telefon|E-posta|Açıklama|Talebi gönder|Ortağımız olun|Düzenli yerel işler, esnek saatler, şeffaf ödeme, şehrinizde daha fazla müşteri.|Başvur|Nasıl yardımcı olabiliriz?|Yapay zeka asistanıyla konuş|WhatsApp|Doğrudan ara|Sessiz|Bitir",
+ar:"ابحث عن حرفي|انضم إلى Flinkfixer|المساعد الذكي|اطلب عرض سعر|اتصل|خدمات حرفيين عالية التقييم في راتولفتسل وكونستانس ومنطقة بحيرة بودن|قريباً في مدينتك|اكتب عبر واتساب|تحقق من منطقة الخدمة|تحقق|لماذا Flinkfixer؟|محترفون موثّقون|استجابة سريعة|أسعار عادلة|سهل عبر الإنترنت|اطلب عرض سعر مجاناً|الاسم|الهاتف|البريد الإلكتروني|الوصف|إرسال الطلب|كن شريكاً|أعمال محلية منتظمة، ساعات مرنة، دفعات شفافة، وعملاء أكثر في مدينتك.|قدّم الآن|كيف نساعدك؟|تحدث مع المساعد الذكي|واتساب|اتصل مباشرة|كتم|إنهاء",
+fa:"پیدا کردن تعمیرکار|به Flinkfixer بپیوندید|دستیار هوشمند|درخواست قیمت|تماس|خدمات تعمیرکاری با بالاترین امتیاز در رادولف‌تسل، کنستانس و منطقه بودنزه|به‌زودی در شهر شما|پیام در واتساپ|بررسی منطقه خدمات|بررسی|چرا Flinkfixer؟|متخصصان تأییدشده|پاسخ سریع|قیمت منصفانه|ساده و آنلاین|درخواست رایگان قیمت|نام|تلفن|ایمیل|توضیحات|ارسال درخواست|شریک ما شوید|کار منظم محلی، ساعت کاری انعطاف‌پذیر، پرداخت شفاف و مشتری بیشتر در شهر شما.|ثبت درخواست|چطور کمک کنیم؟|گفتگو با دستیار هوشمند|واتساپ|تماس مستقیم|بی‌صدا|پایان",
+ru:"Найти мастера|Стать Flinkfixer|ИИ-ассистент|Запросить смету|Позвонить|Лучшие мастера в Радольфцелле, Констанце и на Боденском озере|Скоро в вашем городе|Написать в WhatsApp|Проверить зону обслуживания|Проверить|Почему Flinkfixer?|Проверенные мастера|Быстрый ответ|Честные цены|Просто онлайн|Бесплатная заявка на смету|Имя|Телефон|Эл. почта|Описание|Отправить заявку|Станьте партнёром|Постоянные заказы рядом, гибкий график, прозрачные выплаты, больше клиентов в вашем городе.|Подать заявку|Чем помочь?|Поговорить с ИИ-ассистентом|WhatsApp|Позвонить напрямую|Без звука|Завершить",
+uk:"Знайти майстра|Стати Flinkfixer|ШІ-асистент|Запит кошторису|Зателефонувати|Найкращі майстри в Радольфцеллі, Констанці та на Боденському озері|Незабаром у вашому місті|Написати у WhatsApp|Перевірити зону обслуговування|Перевірити|Чому Flinkfixer?|Перевірені майстри|Швидка відповідь|Чесні ціни|Просто онлайн|Безкоштовний запит кошторису|Ім’я|Телефон|Ел. пошта|Опис|Надіслати запит|Станьте партнером|Постійні замовлення поруч, гнучкий графік, прозорі виплати, більше клієнтів у вашому місті.|Подати заявку|Чим допомогти?|Поговорити з ШІ-асистентом|WhatsApp|Зателефонувати напряму|Без звуку|Завершити",
+pl:"Znajdź fachowca|Zostań Flinkfixerem|Asystent AI|Poproś o wycenę|Zadzwoń|Najwyżej oceniani fachowcy w Radolfzell, Konstancji i nad Jeziorem Bodeńskim|Wkrótce w Twoim mieście|Napisz na WhatsApp|Sprawdź obszar usług|Sprawdź|Dlaczego Flinkfixer?|Zweryfikowani fachowcy|Szybka odpowiedź|Uczciwe ceny|Łatwo online|Bezpłatna wycena|Imię i nazwisko|Telefon|E-mail|Opis|Wyślij zapytanie|Zostań partnerem|Stałe zlecenia w okolicy, elastyczne godziny, przejrzyste wypłaty, więcej klientów w Twoim mieście.|Aplikuj|W czym pomóc?|Rozmowa z asystentem AI|WhatsApp|Zadzwoń bezpośrednio|Wycisz|Zakończ",
+ro:"Găsește un meseriaș|Devino Flinkfixer|Asistent AI|Cere ofertă|Sună|Meseriași foarte bine cotați în Radolfzell, Konstanz și în zona Lacului Constanța|În curând în orașul tău|Scrie pe WhatsApp|Verifică zona de servicii|Verifică|De ce Flinkfixer?|Profesioniști verificați|Răspuns rapid|Prețuri corecte|Simplu online|Cere o ofertă gratuită|Nume|Telefon|E-mail|Descriere|Trimite cererea|Devino partener|Lucrări locale constante, program flexibil, plăți transparente, mai mulți clienți în orașul tău.|Aplică|Cu ce te ajutăm?|Vorbește cu asistentul AI|WhatsApp|Sună direct|Mut|Închide",
+it:"Trova un artigiano|Diventa Flinkfixer|Assistente IA|Richiedi preventivo|Chiama|Artigiani molto apprezzati a Radolfzell, Costanza e sul Lago di Costanza|Presto nella tua città|Scrivi su WhatsApp|Verifica l’area di servizio|Verifica|Perché Flinkfixer?|Professionisti verificati|Risposta rapida|Prezzi equi|Semplice online|Richiedi un preventivo gratuito|Nome|Telefono|E-mail|Descrizione|Invia richiesta|Diventa partner|Lavori locali costanti, orari flessibili, pagamenti trasparenti, più clienti nella tua città.|Candidati|Come possiamo aiutarti?|Parla con l’assistente IA|WhatsApp|Chiama direttamente|Muto|Termina",
+bg:"Намери майстор|Стани Flinkfixer|ИИ асистент|Поискай оферта|Обади се|Най-високо оценени майстори в Радолфцел, Констанц и района на Боденското езеро|Скоро във вашия град|Пиши в WhatsApp|Провери зоната на обслужване|Провери|Защо Flinkfixer?|Проверени професионалисти|Бърз отговор|Честни цени|Лесно онлайн|Безплатна оферта|Име|Телефон|Имейл|Описание|Изпрати заявката|Стани партньор|Редовна работа наблизо, гъвкаво време, прозрачни плащания, повече клиенти във вашия град.|Кандидатствай|С какво да помогнем?|Говори с ИИ асистента|WhatsApp|Обади се директно|Заглуши|Приключи"};
+const SV={de:"Maler & Trockenbau|Bodenbeläge|Elektro|Sanitär|Entrümpelung & Umzug|Instandhaltung",en:"Painting & drywall|Flooring|Electrical|Plumbing|Clearance & moving|Maintenance",tr:"Boya ve alçıpan|Zemin kaplama|Elektrik|Tesisat|Tahliye ve nakliye|Bakım onarım",ar:"دهان وجبس|أرضيات|كهرباء|سباكة|إخلاء ونقل|صيانة عامة",fa:"نقاشی و گچ‌کاری|کفپوش|برق‌کاری|لوله‌کشی|تخلیه و اسباب‌کشی|تعمیرات عمومی",ru:"Малярные работы|Полы|Электрика|Сантехника|Вывоз и переезд|Мелкий ремонт",uk:"Малярні роботи|Підлога|Електрика|Сантехніка|Вивезення та переїзд|Дрібний ремонт",pl:"Malowanie i płyty g-k|Podłogi|Elektryka|Hydraulika|Wywóz i przeprowadzki|Konserwacja",ro:"Zugrăveli și gips-carton|Pardoseli|Electric|Instalații sanitare|Debarasări și mutări|Întreținere",it:"Tinteggiatura e cartongesso|Pavimenti|Elettricista|Idraulica|Sgomberi e traslochi|Manutenzione",bg:"Боядисване и гипсокартон|Подове|Електрика|ВиК|Извозване и преместване|Поддръжка"};
+const FL={de:"Straße|Hausnr.|Etage|Straße / Nr.",en:"Street|No.|Floor|Street / No.",tr:"Cadde / Sokak|No|Kat|Cadde / No",ar:"الشارع|رقم المبنى|الطابق|الشارع / الرقم",fa:"خیابان|پلاک|طبقه|خیابان / پلاک",ru:"Улица|Дом|Этаж|Улица / дом",uk:"Вулиця|Будинок|Поверх|Вулиця / будинок",pl:"Ulica|Nr|Piętro|Ulica / nr",ro:"Stradă|Nr.|Etaj|Stradă / nr.",it:"Via|N.|Piano|Via / n.",bg:"Улица|№|Етаж|Улица / №"};
+let T=L.de.split("|");
+function setLang(c){T=L[c].split("|");document.documentElement.lang=c;document.documentElement.dir=RTL.includes(c)?"rtl":"ltr";
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[e.dataset.i]);
+const S=SV[c].split("|");document.querySelectorAll("[data-s]").forEach(e=>e.textContent=S[e.dataset.s]);
+const F=FL[c].split("|");document.querySelectorAll("[data-f]").forEach(e=>e.textContent=F[e.dataset.f]);
+try{localStorage.setItem("ff_lang",c)}catch(e){}}
+const ls=$("#lang");for(const c in names)ls.add(new Option(names[c],c));
+ls.addEventListener("change",()=>setLang(ls.value));
+let init="de";try{init=localStorage.getItem("ff_lang")||"de"}catch(e){}
+if(!L[init])init="de";ls.value=init;setLang(init);
+
+document.querySelectorAll(".pal button").forEach(b=>b.addEventListener("click",()=>{document.documentElement.dataset.pal=b.dataset.p}));
+const show=(el,t,c)=>{el.className="msg show "+(c||"");el.textContent=t};
+function wa(){const t="Hallo Flinkfixer, ich brauche Hilfe bei einem Projekt in "+$("#city").value+"…";return"https://wa.me/"+CONFIG.phone.replace(/\D/g,"")+"?text="+encodeURIComponent(t)}
+const waText=()=>"Hallo Flinkfixer, ich brauche Hilfe bei einem Projekt in "+$("#city").value+"…";
+const framed=window.top!==window,mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function toast(h){let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.style.cssText="position:fixed;inset-inline:12px;bottom:92px;z-index:60;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;text-align:center;font-weight:600";document.body.append(t)}t.textContent=h;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>{t.style.display="none"},6000)}
+["#waHero","#waPanel"].forEach(s=>$(s).addEventListener("click",e=>{e.currentTarget.href=wa();if(!mob)return;e.preventDefault();
+const app="whatsapp://send?phone="+CONFIG.phone.replace(/\D/g,"")+"&text="+encodeURIComponent(waText());let left=false;const onv=()=>{if(document.hidden)left=true};document.addEventListener("visibilitychange",onv);
+try{(window.top||window).location.href=app}catch(x){window.location.href=app}
+setTimeout(()=>{document.removeEventListener("visibilitychange",onv);if(!left)window.open(wa(),"_blank","noopener")},1500)}));
+document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener("click",e=>{if(!framed)return;e.preventDefault();const h=a.getAttribute("href");try{window.top.location.href=h}catch(x){window.location.href=h}toast("Tel: +49 152 12497588")}));
+const areas={Radolfzell:"78315",Konstanz:"78462 78463 78464 78465 78466 78467",Singen:"78224",Stockach:"78333",Engen:"78234",Gottmadingen:"78244",Allensbach:"78476",Hilzingen:"78247",Steißlingen:"78256",Reichenau:"78479",Tengen:"78250",Öhningen:"78337",Gaienhofen:"78343",Moos:"78345",Volkertshausen:"78269",Aach:"78267","Orsingen-Nenzingen":"78359",Eigeltingen:"78253","Mühlhausen-Ehingen":"78259","Bodman-Ludwigshafen":"78351",Büsingen:"78266"};
+$("#plzBtn").addEventListener("click",()=>{const v=$("#plz").value.trim(),m=$("#plzMsg");
+if(!/^\d{5}$/.test(v))return show(m,"PLZ? (5)","bad");
+const a=Object.keys(areas).find(k=>areas[k].split(" ").includes(v));
+if(a){show(m,"✓ "+a+" – "+T[3],"ok");const f=$("#leadForm");f.elements.zip.value=v;f.elements.street.value=($("#sn").value+" "+$("#hn").value).trim();f.elements.floor.value=$("#fl").value}else show(m,"✗ "+T[6],"bad")});
+const plzList=[];for(const k in areas)areas[k].split(" ").forEach(p=>plzList.push([p,k]));plzList.sort();
+const ac=$("#ac"),pin=$("#plz");
+pin.addEventListener("input",()=>{pin.value=pin.value.replace(/\D/g,"");const v=pin.value;
+const m=v.length>=2&&v.length<5?plzList.filter(x=>x[0].startsWith(v)):[];
+ac.innerHTML="";m.forEach(x=>{const li=document.createElement("li");li.textContent=x[0]+" "+x[1];li.addEventListener("pointerdown",e=>{e.preventDefault();pin.value=x[0];ac.hidden=true;$("#city").value=x[1];$("#sn").focus()});ac.append(li)});ac.hidden=!m.length});
+pin.addEventListener("blur",()=>setTimeout(()=>{ac.hidden=true},150));
+document.querySelectorAll(".sv>div").forEach((d,i)=>{const a=document.createElement("a");a.href="#anfrage";a.style.cssText="display:block;color:inherit;text-decoration:none";a.append(...d.childNodes);d.append(a);
+d.addEventListener("click",e=>{$("#leadForm").elements.cat.selectedIndex=i;if(!e.target.closest("a"))a.click();setTimeout(()=>{const t=$("#anfrage"),y=t.getBoundingClientRect().top;if(Math.abs(y)>200)window.scrollTo({top:y+window.scrollY-100,behavior:"smooth"})},350)})});
+function bind(f,m){$(f).addEventListener("submit",e=>{e.preventDefault();console.log(Object.fromEntries(new FormData(e.target)));show($(m),"✓ Danke / Thanks (Demo)","ok");e.target.reset()})}
+const SB="https://tlfjpmcuzxbwozalivoc.supabase.co",KEY="sb_publishable_dodenRPy2a58TXsjyXiqKg_BGg2wphq";
+const CATS=["painting-drywall","flooring","electrical","plumbing","clearance-moving","maintenance"],URG=["emergency","within_week","flexible"],CON=["phone","whatsapp","email"];
+const FILE_OK=["image/jpeg","image/png","image/webp","image/heic","application/pdf"],FILE_MAX=5,FILE_BYTES=10*1024*1024;
+function checkFiles(list){
+  const a=[...list];
+  if(a.length>FILE_MAX)return"Maximal "+FILE_MAX+" Dateien.";
+  for(const x of a){
+    if(!FILE_OK.includes((x.type||"").toLowerCase()))return"Dateityp nicht erlaubt: "+x.name+" (erlaubt: JPG, PNG, WEBP, HEIC, PDF).";
+    if(x.size>FILE_BYTES)return"Datei zu groß (max. 10 MB): "+x.name;
+  }
+  return"";
+}
+let picked=[];
+function renderPicked(){
+  const m=$("#fileMsg");m.textContent="";
+  if(!picked.length){m.className="msg";return;}
+  m.className="msg show";
+  picked.forEach((x,i)=>{
+    const row=document.createElement("div");
+    row.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0";
+    const t=document.createElement("span");t.textContent=x.name+" ("+Math.max(1,Math.round(x.size/1024))+" KB)";
+    const b=document.createElement("button");b.type="button";b.textContent="✕";b.setAttribute("aria-label","Entfernen");
+    b.style.cssText="border:0;background:transparent;color:var(--bad);font-size:1.1rem;cursor:pointer";
+    b.addEventListener("click",()=>{picked.splice(i,1);renderPicked()});
+    row.append(t,b);m.append(row);
+  });
+}
+$("#files").addEventListener("change",e=>{
+  const add=[...e.target.files];e.target.value="";
+  const next=picked.concat(add.filter(x=>!picked.some(q=>q.name===x.name&&q.size===x.size)));
+  const err=checkFiles(next);
+  if(err){show($("#fileMsg"),err,"bad");return;}
+  picked=next;renderPicked();
+});
+$("#leadForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target,m=$("#leadMsg"),btn=f.querySelector("button[type=submit]"),fd=new FormData(f);
+  const files=picked.slice(),fe=checkFiles(files);
+  if(fe)return show(m,fe,"bad");
+  btn.disabled=true;show(m,"…");
+  try{
+    const r=await fetch(SB+"/functions/v1/submit-request",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({
+      name:fd.get("name"),email:fd.get("email"),phone:fd.get("phone"),street:fd.get("street"),floor:fd.get("floor"),plz:fd.get("zip"),
+      category:CATS[f.elements.cat.selectedIndex],urgency:URG[f.elements.urg.selectedIndex],contact:CON[f.elements.contact.selectedIndex],
+      description:fd.get("desc"),lang:document.documentElement.lang,privacy:f.elements.privacy.checked,website:fd.get("website"),
+      files:files.map(x=>({name:x.name.slice(0,120),type:x.type,size:x.size}))
+    })});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){
+      let failed=0;const pool=files.slice(),ups=j.uploads||[];
+      if(files.length>ups.length)failed+=files.length-ups.length;
+      for(const u of ups){
+        const i=pool.findIndex(x=>x.name.slice(0,120)===u.name);
+        const file=i>=0?pool.splice(i,1)[0]:null;
+        if(!file){failed++;continue;}
+        try{
+          const b=new FormData();b.append("cacheControl","3600");b.append("",file);
+          const up=await fetch(u.signedUrl,{method:"PUT",headers:{apikey:KEY},body:b});
+          if(!up.ok){failed++;console.error("upload_error",up.status,await up.text());}
+        }catch(x){failed++;console.error(x);}
+      }
+      let txt="✓ Danke für Ihre Anfrage! Wir prüfen Ihre Angaben und melden uns."+(j.covered===false?" Hinweis: In Ihrem Gebiet sind wir noch nicht aktiv, wir prüfen aber, was möglich ist.":"");
+      if(failed)txt+=" Achtung: "+failed+" Datei(en) konnten nicht hochgeladen werden – bitte per WhatsApp nachsenden.";
+      show(m,txt,failed?"bad":"ok");
+      f.reset();picked=[];renderPicked();
+    }else show(m,r.status===422?"Bitte alle Pflichtfelder und Dateien prüfen.":"Senden fehlgeschlagen. Bitte später erneut versuchen oder per WhatsApp melden.","bad");
+  }catch(err){show(m,"Senden fehlgeschlagen. Bitte später erneut versuchen oder per WhatsApp melden.","bad");}
+  btn.disabled=false;
+});
+$("#partnerForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,m=$("#partnerMsg"),btn=f.querySelector("button[type=submit]"),fd=new FormData(f);
+if(!fd.getAll("cats").length)return show(m,"Bitte mindestens ein Fachgebiet wählen.","bad");
+btn.disabled=true;show(m,"…");
+try{const r=await fetch(SB+"/functions/v1/submit-partner",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({biz:fd.get("biz"),tax:fd.get("tax"),phone:fd.get("phone"),email:fd.get("email"),zips:fd.get("zips"),years:fd.get("years"),skills:fd.get("skills"),categories:fd.getAll("cats"),lang:document.documentElement.lang,privacy:f.privacy.checked,website:fd.get("website")})});
+const j=await r.json().catch(()=>({}));
+if(r.ok&&j.ok){show(m,"✓ Danke für Ihre Bewerbung! Wir prüfen Ihre Angaben und melden uns.","ok");f.reset()}
+else show(m,r.status===409?"Diese E-Mail ist bereits als Partner registriert.":r.status===422?"Bitte alle Pflichtfelder prüfen (PLZ: 5 Ziffern, mit Komma getrennt).":"Senden fehlgeschlagen. Bitte später erneut versuchen.","bad")}
+catch(err){show(m,"Senden fehlgeschlagen. Bitte später erneut versuchen.","bad")}
+btn.disabled=false});
+
+// ---- Retell AI: Chat + Sprachanruf (über Supabase-Funktion retell-session, API-Key bleibt serverseitig) ----
+const WK=["chat","ph","send","back","hello","err","lim","mic","agent"];
+const WD={
+de:"Chat starten|Nachricht schreiben…|Senden|Zurück|Hallo! Ich bin der KI-Assistent von Flinkfixer. Wie kann ich Ihnen helfen?|Verbindung fehlgeschlagen. Bitte später erneut versuchen oder per WhatsApp schreiben.|Zu viele Anfragen. Bitte später erneut versuchen.|Anruf nicht möglich. Bitte Mikrofon erlauben oder später erneut versuchen.|Mit Agent sprechen",
+en:"Start chat|Write a message…|Send|Back|Hello! I'm the Flinkfixer AI assistant. How can I help you?|Connection failed. Please try again later or write on WhatsApp.|Too many requests. Please try again later.|Call not possible. Please allow the microphone or try again later.|Talk to agent",
+tr:"Sohbet başlat|Mesaj yazın…|Gönder|Geri|Merhaba! Ben Flinkfixer yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?|Bağlantı başarısız. Lütfen daha sonra tekrar deneyin veya WhatsApp’tan yazın.|Çok fazla istek. Lütfen daha sonra tekrar deneyin.|Arama yapılamadı. Lütfen mikrofona izin verin veya daha sonra tekrar deneyin.|Asistanla konuş",
+ar:"ابدأ الدردشة|اكتب رسالة…|إرسال|رجوع|مرحباً! أنا المساعد الذكي لـ Flinkfixer. كيف يمكنني مساعدتك؟|فشل الاتصال. يرجى المحاولة لاحقاً أو الكتابة عبر واتساب.|طلبات كثيرة. يرجى المحاولة لاحقاً.|تعذّر الاتصال. يرجى السماح بالميكروفون أو المحاولة لاحقاً.|تحدث مع المساعد",
+fa:"شروع گفتگو|پیام بنویسید…|ارسال|بازگشت|سلام! من دستیار هوشمند Flinkfixer هستم. چطور می‌توانم کمک کنم؟|اتصال برقرار نشد. لطفاً بعداً دوباره تلاش کنید یا در واتساپ پیام بدهید.|درخواست‌ها بیش از حد است. لطفاً بعداً دوباره تلاش کنید.|تماس ممکن نشد. لطفاً دسترسی میکروفون را مجاز کنید یا بعداً دوباره تلاش کنید.|گفتگوی صوتی با دستیار",
+ru:"Начать чат|Напишите сообщение…|Отправить|Назад|Здравствуйте! Я ИИ-ассистент Flinkfixer. Чем могу помочь?|Не удалось подключиться. Попробуйте позже или напишите в WhatsApp.|Слишком много запросов. Попробуйте позже.|Звонок невозможен. Разрешите доступ к микрофону или попробуйте позже.|Поговорить с ассистентом",
+uk:"Почати чат|Напишіть повідомлення…|Надіслати|Назад|Вітаю! Я ШІ-асистент Flinkfixer. Чим можу допомогти?|Не вдалося підключитися. Спробуйте пізніше або напишіть у WhatsApp.|Забагато запитів. Спробуйте пізніше.|Дзвінок неможливий. Дозвольте доступ до мікрофона або спробуйте пізніше.|Поговорити з асистентом",
+pl:"Rozpocznij czat|Napisz wiadomość…|Wyślij|Wstecz|Cześć! Jestem asystentem AI Flinkfixer. W czym mogę pomóc?|Połączenie nie powiodło się. Spróbuj później lub napisz na WhatsApp.|Zbyt wiele zapytań. Spróbuj później.|Połączenie niemożliwe. Zezwól na mikrofon lub spróbuj później.|Rozmowa z asystentem",
+ro:"Începe chatul|Scrie un mesaj…|Trimite|Înapoi|Bună! Sunt asistentul AI Flinkfixer. Cu ce vă pot ajuta?|Conectare eșuată. Încercați mai târziu sau scrieți pe WhatsApp.|Prea multe cereri. Încercați mai târziu.|Apel imposibil. Permiteți microfonul sau încercați mai târziu.|Vorbește cu asistentul",
+it:"Avvia chat|Scrivi un messaggio…|Invia|Indietro|Ciao! Sono l’assistente IA di Flinkfixer. Come posso aiutarti?|Connessione non riuscita. Riprova più tardi o scrivi su WhatsApp.|Troppe richieste. Riprova più tardi.|Chiamata non possibile. Consenti il microfono o riprova più tardi.|Parla con l’assistente",
+bg:"Започни чат|Напишете съобщение…|Изпрати|Назад|Здравейте! Аз съм ИИ асистентът на Flinkfixer. С какво мога да помогна?|Връзката не успя. Опитайте по-късно или пишете в WhatsApp.|Твърде много заявки. Опитайте по-късно.|Обаждането не е възможно. Разрешете микрофона или опитайте по-късно.|Говори с асистента"};
+const w=k=>(WD[document.documentElement.lang]||WD.de).split("|")[WK.indexOf(k)];
+function applyW(){document.querySelectorAll("[data-w]").forEach(e=>e.textContent=w(e.dataset.w));$("#chatIn").placeholder=w("ph")}
+ls.addEventListener("change",applyW);applyW();
+
+// ---- Cloudflare Turnstile (Bot-Schutz, Skript wird erst bei Nutzung des Assistenten geladen) ----
+const TS_KEY="0x4AAAAAAGABqOBJoWcXf_6s";
+let tsLoad=null,tsId=null;
+function loadTs(){
+  if(tsLoad)return tsLoad;
+  tsLoad=new Promise((res,rej)=>{
+    const sc=document.createElement("script");
+    sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    sc.async=true;
+    sc.onload=()=>res(window.turnstile);
+    sc.onerror=()=>{tsLoad=null;rej(new Error("ts_load"))};
+    document.head.append(sc);
+  });
+  return tsLoad;
+}
+async function captchaToken(){
+  const ts=await loadTs();
+  return new Promise((res,rej)=>{
+    const box=$("#tsBox");
+    if(tsId!==null){try{ts.remove(tsId)}catch(e){}tsId=null;box.textContent=""}
+    let done=false;
+    const fin=(f,v)=>{if(done)return;done=true;clearTimeout(timer);f(v)};
+    const timer=setTimeout(()=>fin(rej,new Error("ts_timeout")),25000);
+    try{
+      tsId=ts.render(box,{sitekey:TS_KEY,appearance:"interaction-only",
+        callback:t=>fin(res,t),
+        "error-callback":()=>fin(rej,new Error("ts_error")),
+        "timeout-callback":()=>fin(rej,new Error("ts_timeout"))});
+    }catch(e){fin(rej,new Error("ts_error"))}
+  });
+}
+
+async function rs(body){
+  const r=await fetch(SB+"/functions/v1/retell-session",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok){const e=new Error(j.error||("http_"+r.status));e.code=j.error;throw e}
+  return j;
+}
+
+// Sprachanruf
+class RetellAssistant{
+  constructor(){this.client=null;this.muted=false;this.active=false}
+  set(s,d){$("#st").classList.add("on");$("#status").textContent=s;$("#dot").className="dot "+(d||"")}
+  async start(){
+    if(this.active)return;
+    this.active=true;$("#callBtn").disabled=true;this.set("…","wait");
+    try{
+      const j=await rs({action:"voice",captcha:await captchaToken()});
+      const {RetellWebClient}=await import("https://esm.sh/retell-client-js-sdk@3.0.1");
+      const c=new RetellWebClient();this.client=c;
+      c.on("call_started",()=>{this.set("Live","live");$("#ctl").classList.add("on")});
+      c.on("call_ended",()=>this.end());
+      c.on("error",e=>{console.error("retell_error",e);this.fail()});
+      await c.startCall({callId:j.call_id,accessToken:j.access_token,transport:j.transport,iceServers:j.ice_servers});
+    }catch(e){console.error("voice_error",e);this.fail(e)}
+  }
+  mute(){
+    if(!this.client)return;
+    this.muted=!this.muted;
+    try{this.muted?this.client.mute():this.client.unmute()}catch(e){console.error(e)}
+    this.set(this.muted?"Mute":"Live","live");
+  }
+  end(){
+    if(!this.active)return;
+    const c=this.client;this.client=null;this.active=false;this.muted=false;
+    $("#st").classList.remove("on");$("#ctl").classList.remove("on");$("#callBtn").disabled=false;
+    try{c&&c.stopCall()}catch(e){}
+  }
+  fail(e){
+    const msg=e&&e.code==="rate_limited"?w("lim"):(e&&/^ts_|captcha/.test(String(e.message||e.code))?w("err"):w("mic"));
+    this.end();this.set(msg,"");
+  }
+}
+const ai=new RetellAssistant();
+
+// Chat
+let chatId=null,chatBusy=false;
+function addMsg(t,c){const d=document.createElement("div");d.className="bm "+c;d.textContent=t;const l=$("#chatLog");l.append(d);l.scrollTop=l.scrollHeight;return d}
+function view(v){
+  document.querySelectorAll("#panel .act").forEach(e=>e.classList.toggle("hide",v==="chat"));
+  $("#chatBox").classList.toggle("on",v==="chat");
+  if(v==="chat")$("#chatIn").focus();
+}
+function openChat(){
+  view("chat");
+  if(!$("#chatLog").children.length)addMsg(w("hello"),"a");
+}
+async function sendChat(){
+  if(chatBusy)return;
+  const inp=$("#chatIn"),t=inp.value.trim();
+  if(!t)return;
+  inp.value="";addMsg(t,"u");chatBusy=true;$("#chatSend").disabled=true;
+  const typing=addMsg("…","s");
+  try{
+    if(!chatId)chatId=(await rs({action:"chat_start",captcha:await captchaToken()})).chat_id;
+    const j=await rs({action:"chat_message",chat_id:chatId,content:t});
+    typing.remove();
+    j.messages.forEach(m=>addMsg(m,"a"));
+  }catch(e){
+    console.error("chat_error",e);chatId=null;typing.remove();
+    addMsg(e.code==="rate_limited"?w("lim"):w("err"),"s");
+  }
+  chatBusy=false;$("#chatSend").disabled=false;inp.focus();
+}
+
+$("#fabBtn").addEventListener("click",()=>$("#panel").classList.toggle("open"));
+$("#navAi").addEventListener("click",e=>{e.preventDefault();$("#panel").classList.add("open")});
+$("#hdrHelp").addEventListener("click",()=>$("#panel").classList.toggle("open"));
+document.addEventListener("click",e=>{const p=$("#panel");if(p.classList.contains("open")&&!e.target.closest("#fab,#hdrHelp,#navAi,#cbar"))p.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#panel").classList.remove("open")});
+$("#callBtn").addEventListener("click",()=>ai.start());
+$("#muteBtn").addEventListener("click",()=>ai.mute());
+$("#endBtn").addEventListener("click",()=>ai.end());
+$("#chatOpen").addEventListener("click",openChat);
+$("#chatBack").addEventListener("click",()=>view("choice"));
+$("#chatSend").addEventListener("click",sendChat);
+$("#barChat").addEventListener("click",()=>{$("#panel").classList.add("open");openChat()});
+$("#barCall").addEventListener("click",()=>{$("#panel").classList.add("open");view("choice");ai.start()});
+$("#chatIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();sendChat()}});
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const SITE="https://stalwart-smakager-44d4e9.netlify.app/",PHONE="4915212497588";
-const TXT="Hallo Flinkfixer, ich brauche Hilfe bei einem Projekt in Radolfzell/Konstanz…";
-const WAWEB="https://wa.me/"+PHONE+"?text="+encodeURIComponent(TXT);
-document.querySelectorAll('a[href="FORM"]').forEach(a=>a.href=SITE+"#anfrage");
-document.querySelectorAll('a[href="PARTNER"]').forEach(a=>a.href=SITE+"#partner");
-const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-document.querySelectorAll("[data-wa]").forEach(a=>{a.href=WAWEB;a.target="_blank";a.rel="noopener";
-a.addEventListener("click",e=>{if(!mob)return;e.preventDefault();let left=false;const v=()=>{if(document.hidden)left=true};document.addEventListener("visibilitychange",v);
-location.href="whatsapp://send?phone="+PHONE+"&text="+encodeURIComponent(TXT);
-setTimeout(()=>{document.removeEventListener("visibilitychange",v);if(!left)window.open(WAWEB,"_blank","noopener")},1500)})});
-
 (function(){
-const secs=[...document.querySelectorAll(".sec")],hint=document.getElementById("hint"),bar=document.getElementById("bar");
 let renderer;
 try{if(typeof THREE==="undefined")throw 0;renderer=new THREE.WebGLRenderer({canvas:document.getElementById("gl"),antialias:true})}
 catch(e){document.documentElement.classList.add("nogl");return}
@@ -160,7 +611,7 @@ scene.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xffd166,size:.09,
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const still=matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 let target=0,cur=0,mx=0,my=0,t0=performance.now();
-const upd=()=>{const m=document.documentElement.scrollHeight-innerHeight;target=m>0?scrollY/m:0;hint.style.opacity=scrollY>40?0:1};
+const upd=()=>{const m=document.documentElement.scrollHeight-innerHeight;target=m>0?scrollY/m:0};
 addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
 addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const TOTAL=150;
@@ -175,12 +626,6 @@ cam.fov=68+clamp(Math.abs(vel)*60,0,18);cam.updateProjectionMatrix();
 cam.position.x+=(mx*1.6-cam.position.x)*.05;cam.position.y+=(-my*1.2-cam.position.y)*.05;
 cam.rotation.z+=(-vel*4-mx*.08-cam.rotation.z)*.06;
 renderer.render(scene,cam);
-/* Texte je nach Scroll-Position ein-/ausblenden */
-const n=secs.length;
-secs.forEach((s,j)=>{const c=j/(n-1),o=clamp(1.15-Math.abs(cur-c)*(n-1)*1.9);
-s.style.opacity=o;s.style.transform=`translate(-50%,-50%) translateY(${(cur-c)*(n-1)*-40}px) scale(${.94+o*.06})`;
-s.style.pointerEvents=o>.5?"auto":"none"});
-bar.style.height=(cur*100)+"%";
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame)}
 
