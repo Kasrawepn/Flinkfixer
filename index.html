@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flinkfixer – Handwerker in Radolfzell &amp; Konstanz</title>
+<link rel="preload" as="image" href="intro/globe.webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;800&family=Vazirmatn:wght@400;500;700;800&display=swap">
 <style>
 :root{--bg:#fff7ec;--surface:#ffffff;--ink:#1c2541;--muted:#5d6678;--lake:#1c2541;--lake2:#111833;--copper:#ff7a1a;--sun:#ffc24a;--onacc:#1c2541;--line:#ecdcc4;--blue:#1f5fd6;--ok:#17795a;--bad:#b3341f;
@@ -137,29 +138,46 @@ button.callb{border:0;cursor:pointer;font-family:var(--bd);line-height:1.2}
 #tsBox{display:flex;justify-content:center}
 #tsBox:empty{display:none}
 
-/* ===== 3D-Tunnel-Hintergrund ===== */
-html{background:#0b2f26}
-body{background:transparent}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
-main,footer{position:relative;z-index:1}
-main>section:not(.card):not(.pt)>h2{color:#fbf7ef}
-:root[data-pal="d"] .hero{color:#fff;background:rgba(8,36,28,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(245,158,11,.35)}
-:root[data-pal="d"] .hero .tag{color:var(--copper)}
-:root[data-pal="d"] .hero .btn.ghost{color:#fff;border-color:#fff}
+/* ===== Intro: Flug aus dem Weltall nach Radolfzell (Teil 1) ===== */
+#intro{--barh:calc(72px + env(safe-area-inset-bottom,0px));position:fixed;inset:0;z-index:200;overflow:hidden;background:#000105;transition:opacity .65s ease}
+#intro.gone{opacity:0;pointer-events:none}
+#intro.hidden{display:none}
+html.intro-lock,html.intro-lock body{overflow:hidden}
+header{z-index:210}#cbar{z-index:210}#fab{z-index:220}
+#poster{position:absolute;width:92vmin;height:92vmin;left:50%;top:58%;object-fit:contain;transform:translate(-50%,-50%);transition:opacity .35s ease}
+@media(min-aspect-ratio:1/1){#poster{top:52%;width:80vmin;height:80vmin}}
+#poster.off{opacity:0}
+#film{position:absolute;inset:0;width:100%;height:100%;display:block}
+#credit{position:absolute;left:14px;bottom:calc(var(--barh) + 62px);z-index:15;color:rgba(255,255,255,.82);font-size:.68rem;font-weight:600;letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.85);opacity:0;pointer-events:none;max-width:74vw}
+#biglogo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#fff;opacity:1;pointer-events:none;padding:calc(84px + env(safe-area-inset-top,0px)) 20px 20px;will-change:transform,opacity,filter}
+#biglogo .claim{font:700 clamp(1rem,4vw,1.3rem)/1.3 var(--hd);margin-top:12px;max-width:560px;text-shadow:0 2px 16px rgba(0,0,0,.92),0 0 44px rgba(0,0,0,.6)}
+#biglogo .area{margin-top:7px;font:700 .78rem var(--bd);letter-spacing:.18em;text-transform:uppercase;color:#7fe0c0;text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 34px rgba(0,0,0,.65)}
+#biglogo .imark{width:56px;height:56px;border-radius:17px;background:linear-gradient(145deg,#14503f,#0b2f26);border:2px solid rgba(245,158,11,.85);display:grid;place-items:center;font:800 1.6rem var(--hd);color:#f59e0b;box-shadow:0 18px 50px rgba(0,0,0,.55);margin-bottom:14px}
+#biglogo h2{font:800 clamp(2.4rem,8vw,4.4rem)/1 var(--hd);letter-spacing:-.03em;text-shadow:0 6px 34px rgba(0,0,0,.7);margin:0;color:#fff}
+#biglogo h2 b{color:#f59e0b}
+#hud{position:absolute;left:14px;bottom:calc(var(--barh) + 16px);z-index:15;color:#fff;font:700 .74rem var(--bd);letter-spacing:.14em;text-shadow:0 1px 8px rgba(0,0,0,.9);opacity:0;pointer-events:none}
+#hud div+div{margin-top:3px}
+#hudPlace{color:#7fe0c0}#hudCoord{opacity:.8}
+#pin{position:absolute;z-index:6;left:50%;top:50%;width:0;height:0;opacity:0;pointer-events:none}
+#pin .dot{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 3px rgba(255,255,255,.92),0 0 18px 6px rgba(245,158,11,.8)}
+#pin .dot::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid #f59e0b;animation:ffping 1.8s ease-out infinite}
+#pin .tagl{position:absolute;left:22px;top:-17px;white-space:nowrap;background:rgba(6,26,20,.84);color:#fff;font:700 .8rem var(--bd);padding:6px 12px;border-radius:999px;border:1px solid rgba(245,158,11,.6)}
+@keyframes ffping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){#pin .dot::after{animation:none}}
+#skip{position:absolute;right:16px;bottom:calc(var(--barh) + 16px);z-index:20;border:1px solid rgba(255,255,255,.5);background:rgba(6,26,20,.55);color:#fff;font:700 .88rem var(--bd);padding:11px 18px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);min-height:44px;cursor:pointer;transition:opacity .4s}
+.replay-btn{background:none;border:0;color:inherit;opacity:.75;font-size:1.2rem;padding:8px 10px;cursor:pointer;margin:0 0 8px 4px}
+.replay-btn:hover{opacity:1}
 /* ===== Untere Leiste: Chat + Anruf mit KI-Agent ===== */
-#cbar{background:rgba(11,47,38,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid rgba(245,158,11,.35)}
+#cbar{background:rgba(11,47,38,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid rgba(245,158,11,.35)}
 button.cb{border:0;cursor:pointer}
 .cb.chat{background:var(--blue);color:#fff}
 .cb.agent{background:var(--copper);color:var(--onacc)}
 #fabBtn{display:none}
 #fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #panel{bottom:0}
-.nogl #gl{display:none}
-.nogl html,html.nogl{background:linear-gradient(160deg,#14503f,#0b2f26)}
 </style>
 </head>
 <body>
-<canvas id="gl"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="bub" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></symbol>
 <symbol id="tel" viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
@@ -177,12 +195,26 @@ button.cb{border:0;cursor:pointer}
 <nav><a href="#anfrage" data-i="0"></a><a href="#partner" data-i="1"></a><a href="#" id="navAi" data-i="2"></a><a href="#anfrage" data-i="3"></a></nav>
 </div></header>
 
+<div id="intro" role="dialog" aria-label="Intro: Kameraflug aus dem Weltall über Europa und den Bodensee nach Radolfzell">
+  <img id="poster" src="intro/globe.webp" alt="" fetchpriority="high">
+  <canvas id="film" aria-hidden="true"></canvas>
+  <div id="pin" aria-hidden="true"><div class="dot"></div><div class="tagl">Flinkfixer · Radolfzell</div></div>
+  <p id="credit">Satellitenbilder: Esri, Maxar, Earthstar Geographics · Erde: NASA Blue Marble</p>
+  <div id="biglogo" aria-hidden="true">
+    <div class="imark">F</div>
+    <h2>Flink<b>fixer</b></h2>
+    <p class="claim" data-i="5"></p>
+    <p class="area">Radolfzell · Konstanz · Bodensee</p>
+  </div>
+  <div id="hud" aria-hidden="true"><div id="hudAlt">ALT</div><div id="hudPlace">TERRA</div><div id="hudCoord">47,7448° N · 8,9625° E</div></div>
+  <button id="skip" type="button">Intro überspringen →</button>
+</div>
 <main id="top">
 <div class="hero"><div class="ht">
 <p class="tag">Bodensee · 47.74° N · 8.97° E</p>
 <h1 data-i="5"></h1>
 <p class="s" data-i="6"></p>
-<a class="btn" href="#anfrage" data-i="3"></a><a class="btn ghost" id="waHero" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg><span data-i="7"></span></a></div>
+<a class="btn" href="#anfrage" data-i="3"></a><a class="btn ghost" id="waHero" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg><span data-i="7"></span></a><button class="replay-btn" type="button" title="Intro" aria-label="Intro">↺</button></div>
 <div class="art"><svg viewBox="0 0 360 300" aria-hidden="true"><circle class="fs" cx="290" cy="60" r="38"/><rect class="fw" opacity=".18" x="20" y="250" width="320" height="10" rx="5"/><rect class="fb" x="215" y="75" width="22" height="50"/><rect class="fw" x="70" y="130" width="190" height="120" rx="6"/><path class="fa" d="M55 138 165 62 275 138z"/><rect class="fb" x="140" y="180" width="50" height="70" rx="4"/><rect class="fs" x="90" y="160" width="34" height="34" rx="4"/><rect class="fs" x="206" y="160" width="34" height="34" rx="4"/><g transform="rotate(30 300 230)"><rect class="fs" x="292" y="170" width="16" height="90" rx="6"/><rect class="fa" x="270" y="152" width="60" height="26" rx="6"/></g><g transform="rotate(-20 50 230)"><rect class="fa" x="15" y="170" width="70" height="22" rx="8"/><rect class="fw" x="47" y="196" width="6" height="30"/><rect class="fs" x="41" y="226" width="18" height="40" rx="6"/></g></svg></div>
 </div>
 <div class="towns">Radolfzell<i>/</i>Konstanz<i>/</i>Singen<i>/</i>Stockach<i>/</i>Überlingen<i>/</i>Friedrichshafen</div>
@@ -547,90 +579,574 @@ $("#barChat").addEventListener("click",()=>{$("#panel").classList.add("open");op
 $("#barCall").addEventListener("click",()=>{$("#panel").classList.add("open");view("choice");ai.start()});
 $("#chatIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();sendChat()}});
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
-let renderer;
-try{if(typeof THREE==="undefined")throw 0;renderer=new THREE.WebGLRenderer({canvas:document.getElementById("gl"),antialias:true})}
-catch(e){document.documentElement.classList.add("nogl");return}
+"use strict";
 
-const A="#f59e0b",G="#14503f",S="#ffd166",CREAM="#fbf7ef",INK="#22313f",MINT="#7fe0c0";
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-renderer.outputEncoding=THREE.sRGBEncoding;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b2f26);scene.fog=new THREE.Fog(0x0b2f26,16,80);
-const cam=new THREE.PerspectiveCamera(68,1,.1,120);
-function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-addEventListener("resize",resize);resize();
+var intro=document.getElementById("intro");
+function revealContent(){
+  document.body.classList.add("intro-done");
+  document.documentElement.classList.remove("intro-lock");
+}
+try{ init(); }
+catch(e){ if(intro)intro.classList.add("hidden"); revealContent(); }
 
-/* ---------- Texturen (auf Canvas gezeichnet) ---------- */
-const aniso=renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1;
-function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
-function tex(draw){const c=document.createElement("canvas");c.width=640;c.height=400;const x=c.getContext("2d");draw(x,640,400);
-const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=aniso;return t}
-const icons={
-roller:(x,cx,cy)=>{x.fillStyle=A;rr(x,cx-48,cy-44,80,32,10);x.fill();x.strokeStyle=G;x.lineWidth=8;x.lineCap="round";x.beginPath();x.moveTo(cx+32,cy-28);x.lineTo(cx+50,cy-28);x.lineTo(cx+50,cy+4);x.lineTo(cx-4,cy+4);x.lineTo(cx-4,cy+18);x.stroke();x.fillStyle=G;rr(x,cx-14,cy+18,20,40,6);x.fill()},
-floor:(x,cx,cy)=>{[[A,-40],[G,-8],[S,24]].forEach(([c,dy])=>{x.fillStyle=c;rr(x,cx-52,cy+dy-14,104,26,6);x.fill()})},
-bolt:(x,cx,cy)=>{x.fillStyle=A;x.beginPath();x.moveTo(cx+10,cy-56);x.lineTo(cx-34,cy+8);x.lineTo(cx-2,cy+8);x.lineTo(cx-12,cy+56);x.lineTo(cx+36,cy-14);x.lineTo(cx+4,cy-14);x.closePath();x.fill()},
-tap:(x,cx,cy)=>{x.strokeStyle=G;x.lineWidth=14;x.lineCap="round";x.beginPath();x.moveTo(cx-44,cy-26);x.lineTo(cx+14,cy-26);x.quadraticCurveTo(cx+40,cy-26,cx+40,cy);x.lineTo(cx+40,cy+6);x.stroke();x.fillStyle=A;x.beginPath();x.moveTo(cx+40,cy+22);x.quadraticCurveTo(cx+18,cy+52,cx+40,cy+58);x.quadraticCurveTo(cx+62,cy+52,cx+40,cy+22);x.fill()},
-truck:(x,cx,cy)=>{x.fillStyle=A;rr(x,cx-56,cy-30,66,48,6);x.fill();x.fillStyle=G;x.beginPath();x.moveTo(cx+14,cy-14);x.lineTo(cx+38,cy-14);x.lineTo(cx+56,cy+6);x.lineTo(cx+56,cy+18);x.lineTo(cx+14,cy+18);x.fill();[-32,34].forEach(dx=>{x.fillStyle=S;x.beginPath();x.arc(cx+dx,cy+22,13,0,7);x.fill();x.fillStyle=G;x.beginPath();x.arc(cx+dx,cy+22,5,0,7);x.fill()})},
-wrench:(x,cx,cy)=>{x.strokeStyle=G;x.lineWidth=16;x.lineCap="round";x.beginPath();x.moveTo(cx-40,cy+40);x.lineTo(cx+12,cy-12);x.stroke();x.fillStyle=A;x.beginPath();x.arc(cx+24,cy-24,30,0,7);x.fill();x.fillStyle=S;x.beginPath();x.arc(cx+24,cy-24,10,0,7);x.fill()}};
-const svc=(lines,icon)=>tex((x,w,h)=>{x.fillStyle=CREAM;rr(x,0,0,w,h,38);x.fill();x.fillStyle=A;rr(x,0,h-16,w,16,0);x.fill();
-x.fillStyle="#fff1d6";x.beginPath();x.arc(165,200,105,0,7);x.fill();icons[icon](x,165,200);
-x.fillStyle=INK;x.font='800 56px Sora,"DM Sans",system-ui,sans-serif';x.textBaseline="middle";
-lines.forEach((l,i)=>x.fillText(l,300,200+(i-(lines.length-1)/2)*66))});
-const city=n=>tex((x,w,h)=>{const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,"#0e3d31");g.addColorStop(1,"#1d7a60");x.fillStyle=g;rr(x,0,0,w,h,38);x.fill();
-x.strokeStyle=A;x.lineWidth=6;rr(x,14,14,w-28,h-28,28);x.stroke();x.textAlign="center";x.textBaseline="middle";
-x.fillStyle=A;x.font='700 26px "DM Sans",system-ui,sans-serif';x.fillText("S E R V I C E G E B I E T",w/2,120);
-x.fillStyle=MINT;x.font='800 '+(n.length>9?66:84)+'px Sora,"DM Sans",system-ui,sans-serif';x.fillText(n,w/2,215)});
-const trust=(a,b)=>tex((x,w,h)=>{x.fillStyle=A;rr(x,0,0,w,h,38);x.fill();x.textAlign="center";x.textBaseline="middle";
-x.fillStyle=INK;x.font='800 88px Sora,"DM Sans",system-ui,sans-serif';x.fillText(a,w/2,175);x.font='500 34px "DM Sans",system-ui,sans-serif';x.fillText(b,w/2,270)});
+function init(){
+window.__ffIntro=true;
+var clamp=function(x,a,b){a=a===undefined?0:a;b=b===undefined?1:b;return Math.min(b,Math.max(a,x));};
+var seg=function(p,a,b){return clamp((p-a)/(b-a));};
+var smooth=function(x){x=clamp(x);return x*x*(3-2*x);};
+var lerp=function(a,b,t){return a+(b-a)*t;};
+var bell=function(p,a,b){return Math.sin(seg(p,a,b)*Math.PI);};
 
-function build(){
-const T=[svc(["Maler &","Trockenbau"],"roller"),city("RADOLFZELL"),svc(["Boden-","beläge"],"floor"),trust("Geprüft","Profis verifiziert"),
-svc(["Elektro"],"bolt"),city("KONSTANZ"),svc(["Sanitär"],"tap"),trust("Schnell","Antwort in Kürze"),
-svc(["Entrümpelung","& Umzug"],"truck"),city("SINGEN"),svc(["Instand-","haltung"],"wrench"),trust("Fair","Transparente Preise"),
-city("BODENSEE"),trust("Notfall","Auch kurzfristig")];
+/* Deep link to a content section: skip the intro, land on the section. */
+var hashTarget=null;
+try{ if(location.hash&&location.hash!=="#top")hashTarget=document.querySelector(location.hash); }catch(e){}
+var seen=false;try{seen=sessionStorage.getItem("ffIntroSeen")==="1";}catch(e){}
+if(hashTarget||seen){ intro.classList.add("hidden"); revealContent(); return; }
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+document.documentElement.classList.add("intro-lock");
+scrollTo(0,0);
 
-/* ---------- Tunnel: Ringe aus Karten, die auf die Achse zeigen ---------- */
-const W=5.2,H=3.25,R=7.4,M=8,G_=6.2,N=16,span=N*G_;
-const geo=new THREE.PlaneGeometry(W,H),rings=[];
-for(let i=0;i<N;i++){const g=new THREE.Group(),mats=[];
-for(let k=0;k<M;k++){const a=k/M*Math.PI*2+i*.42;
-const mat=new THREE.MeshBasicMaterial({map:T[(i*5+k*3+(i>>1))%T.length],transparent:true});
-const m=new THREE.Mesh(geo,mat);m.position.set(Math.cos(a)*R,Math.sin(a)*R,0);
-m.rotation.order="YXZ";m.rotation.y=-.9*Math.cos(a);m.rotation.x=.9*Math.sin(a);g.add(m);mats.push(mat)}
-scene.add(g);rings.push({g,mats})}
+var gentle=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var canvas=document.getElementById("film"), ctx=canvas.getContext("2d");
+var poster=document.getElementById("poster");
+var biglogo=document.getElementById("biglogo"), skip=document.getElementById("skip"), credit=document.getElementById("credit"),
+    hudWrap=document.getElementById("hud"), hudAlt=document.getElementById("hudAlt"), hudPlace=document.getElementById("hudPlace"), pinEl=document.getElementById("pin");
+var P_END=0.905; /* Ende von Teil 1: Strassenansicht von Radolfzell */
 
-/* Lichtpunkte als Geschwindigkeits-Gefühl */
-const P=420,pos=new Float32Array(P*3),bz=new Float32Array(P);
-for(let i=0;i<P;i++){const a=Math.random()*6.283,r=1.5+Math.random()*4.6;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=Math.sin(a)*r;bz[i]=Math.random()*span}
-const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
-scene.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xffd166,size:.09,transparent:true,opacity:.85})));
+/* ------------------------------------------------------------------
+   ONE continuous shot. There is a single camera parameter p (0..1).
+   Every layer lives in the same world: it is placed so its focal
+   point sits on the camera target, and its scale grows exponentially
+   with p. The next layer therefore emerges from inside the focal
+   point of the previous one and expands to fill the frame while the
+   previous layer keeps zooming beneath it — the zoom never resets,
+   so there is no cut and no slideshow. Atmosphere/clouds, depth
+   blur, feathered edges and a glass flash mask the layer handovers.
+   ------------------------------------------------------------------ */
+/* Target: Haselbrunnstraße 50, 78315 Radolfzell am Bodensee
+   (47.7448, 8.96246). The globe is an orthographic NASA Blue Marble
+   rendering centred exactly on that point; every satellite mosaic
+   (Esri World Imagery, stitched at build time) is cropped with the
+   address at its exact centre pixel. All layers share one zoom rate
+   K and their fillP spacing equals ln(scale ratio)/K, so consecutive
+   layers are geographically registered: the address never leaves
+   the centre of the frame from orbit down to the rooftop. */
+var K=13;
+var LAYERS=[
+ {src:"intro/globe.webp",       fillP:0,     fx:0.5, fy:0.5, globe:true, inW:null,          outW:[0.145,0.215],blurIn:null,            blurOut:[0.10,0.20,9],  feather:false},
+ {src:"intro/l1-europa.webp",   fillP:0.165, fx:0.5, fy:0.5, inW:[0.075,0.155],outW:[0.335,0.395],blurIn:[0.075,0.17,12], blurOut:[0.30,0.36,8],  feather:true},
+ {src:"intro/l2-alpen.webp",    fillP:0.325, fx:0.5, fy:0.5, inW:[0.235,0.315],outW:[0.495,0.555],blurIn:[0.235,0.33,12], blurOut:[0.46,0.52,8],  feather:true},
+ {src:"intro/l3-bodensee.webp", fillP:0.485, fx:0.5, fy:0.5, inW:[0.395,0.475],outW:[0.655,0.715],blurIn:[0.395,0.49,12], blurOut:[0.62,0.68,8],  feather:true},
+ {src:"intro/l4-radolfzell.webp",fillP:0.645,fx:0.5, fy:0.5, inW:[0.555,0.635],outW:[0.815,0.865],blurIn:[0.555,0.65,12], blurOut:[0.78,0.84,8],  feather:true},
+ {src:"intro/l5-stadt.webp",    fillP:0.805, fx:0.5, fy:0.5, inW:[0.715,0.795],outW:[0.868,0.905],blurIn:[0.715,0.81,12], blurOut:[0.85,0.89,8],  feather:true},
+ {src:"intro/l6-strasse.webp",  fillP:0.858, fx:0.5, fy:0.5, inW:[0.800,0.850],outW:null,         blurIn:[0.800,0.86,10], blurOut:null,           feather:true}
+];
+/* load in flight order, two at a time, so the globe and Europe
+   arrive first and later layers stream in ahead of the camera */
+var loadIdx=0, loadActive=0;
+function pumpLoads(){
+  while(loadActive<2&&loadIdx<LAYERS.length){
+    (function(L){
+      loadActive++;
+      L.img=new Image();
+      L.img.onload=L.img.onerror=function(){
+        L.loaded=L.img.naturalWidth>0; loadActive--;
+        if(L===LAYERS[0]&&L.loaded)firstFrame();
+        pumpLoads();
+      };
+      L.img.src=L.src;
+    })(LAYERS[loadIdx++]);
+  }
+}
+LAYERS.forEach(function(L){L.loaded=false;});
+pumpLoads();
 
-/* ---------- Steuerung per Scroll + Maus ---------- */
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const still=matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-let target=0,cur=0,mx=0,my=0,t0=performance.now();
-const upd=()=>{const m=document.documentElement.scrollHeight-innerHeight;target=m>0?scrollY/m:0};
-addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
-addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-const TOTAL=150;
-function frame(now){
-const dt=(now-t0)/1000,vel=target-cur;cur+=vel*.08;
-const off=cur*TOTAL+(still?0:dt*1.2);
-for(let i=0;i<N;i++){const r=rings[i],z=((i*G_+off)%span)-span+5;r.g.position.z=z;
-const f=clamp((3.5-z)/3);for(let k=0;k<M;k++)r.mats[k].opacity=f}
-for(let i=0;i<P;i++)pos[i*3+2]=((bz[i]+off*1.4)%span)-span+5;
-pg.attributes.position.needsUpdate=true;
-cam.fov=68+clamp(Math.abs(vel)*60,0,18);cam.updateProjectionMatrix();
-cam.position.x+=(mx*1.6-cam.position.x)*.05;cam.position.y+=(-my*1.2-cam.position.y)*.05;
-cam.rotation.z+=(-vel*4-mx*.08-cam.rotation.z)*.06;
-renderer.render(scene,cam);
-requestAnimationFrame(frame)}
-requestAnimationFrame(frame)}
+/* The address stays locked at the camera target. The target only
+   eases from its opening composition (globe below the logo, whole
+   sphere in frame) to dead centre — one unbroken path, never a jump. */
+var startY=(intro.clientWidth<intro.clientHeight)?0.58:0.52;
+var TKEYS=[[0,0.50,startY],[0.16,0.50,0.50],[0.85,0.50,0.50],[1,0.50,0.47]];
+function targetAt(p){
+  for(var i=1;i<TKEYS.length;i++){
+    if(p<=TKEYS[i][0]){
+      var a=TKEYS[i-1],b=TKEYS[i],t=smooth((p-a[0])/(b[0]-a[0]));
+      return [lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+    }
+  }
+  return [0.50,0.47];
+}
 
-(document.fonts&&document.fonts.load?document.fonts.load('800 40px Sora').catch(()=>{}):Promise.resolve()).then(build);
+/* ---------- canvas sizing ---------- */
+var W=0,H=0,DPR=1,vignette=null;
+var mask=document.createElement("canvas"), mctx=mask.getContext("2d");
+function sizeCanvas(){
+  W=intro.clientWidth; H=intro.clientHeight;
+  DPR=Math.min(window.devicePixelRatio||1, W<700?1.5:1.75);
+  canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
+  mask.width=canvas.width; mask.height=canvas.height;
+  var r=Math.max(W,H);
+  vignette=ctx.createRadialGradient(W/2,H*0.48,r*0.40,W/2,H*0.48,r*0.80);
+  vignette.addColorStop(0,"rgba(0,0,0,0)");
+  vignette.addColorStop(1,"rgba(0,0,0,0.38)");
+}
+sizeCanvas();
+
+/* ---------- procedural atmosphere: cloud sprites, grain ---------- */
+function makeCloud(seed){
+  var c=document.createElement("canvas"); c.width=300; c.height=190;
+  var g=c.getContext("2d"), rnd=seed;
+  function rand(){rnd=(rnd*16807)%2147483647;return rnd/2147483647;}
+  for(var i=0;i<22;i++){
+    var x=40+rand()*220, y=55+rand()*80, r=26+rand()*58;
+    var gr=g.createRadialGradient(x,y,0,x,y,r);
+    gr.addColorStop(0,"rgba(255,255,255,"+(0.16+rand()*0.20)+")");
+    gr.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+  }
+  return c;
+}
+var cloudSprites=[makeCloud(12345),makeCloud(98765),makeCloud(55555),makeCloud(24680),makeCloud(13579),makeCloud(86420)];
+function makePuffs(n,seed){
+  var arr=[],rnd=seed;
+  function rand(){rnd=(rnd*16807)%2147483647;return rnd/2147483647;}
+  for(var i=0;i<n;i++)arr.push({ang:rand()*Math.PI*2,dist:0.45+rand()*0.75,size:0.55+rand()*0.8,delay:rand()*0.28,spr:(rand()*6)|0});
+  return arr;
+}
+var deckPuffs=makePuffs(30,424242), hazePuffs=makePuffs(14,777777);
+var streaks=[]; for(var si=0;si<46;si++)streaks.push({ang:Math.random()*Math.PI*2,seed:Math.random()});
+var noisePat=null;
+(function(){
+  var c=document.createElement("canvas"); c.width=c.height=140;
+  var g=c.getContext("2d"), id=g.createImageData(140,140);
+  for(var i=0;i<id.data.length;i+=4){
+    var v=90+((Math.random()*76)|0);
+    id.data[i]=id.data[i+1]=id.data[i+2]=v; id.data[i+3]=255;
+  }
+  g.putImageData(id,0,0);
+  noisePat=ctx.createPattern(c,"repeat");
+})();
+
+/* ---------- drawing helpers ---------- */
+function drawCrop(c,img,tx,ty,w,h,pad){
+  var x0=Math.max(tx,-W*0.10-pad), y0=Math.max(ty,-H*0.10-pad);
+  var x1=Math.min(tx+w,W*1.10+pad), y1=Math.min(ty+h,H*1.10+pad);
+  if(x1<=x0||y1<=y0)return;
+  var iw=img.naturalWidth, ih=img.naturalHeight;
+  c.drawImage(img,(x0-tx)/w*iw,(y0-ty)/h*ih,(x1-x0)/w*iw,(y1-y0)/h*ih,x0,y0,x1-x0,y1-y0);
+}
+function layerAlpha(L,p){
+  var a=L.inW?seg(p,L.inW[0],L.inW[1]):1;
+  if(L.outW)a*=1-seg(p,L.outW[0],L.outW[1]);
+  return a;
+}
+function layerBlur(L,p){
+  var b=0;
+  if(L.blurIn)b+=L.blurIn[2]*(1-seg(p,L.blurIn[0],L.blurIn[1]));
+  if(L.blurOut)b+=L.blurOut[2]*seg(p,L.blurOut[0],L.blurOut[1]);
+  return gentle?Math.min(b,6):b;
+}
+function drawLayer(L,p,T){
+  if(!L.loaded)return;
+  var alpha=layerAlpha(L,p);
+  if(alpha<=0.003)return;
+  var over=lerp(1.04,1,seg(p,0.90,1)); /* overscan for the camera roll; 1.0 at the settle */
+  var scale;
+  if(L.settle&&p>L.fillP)scale=(1+0.04*smooth(seg(p,L.fillP,1)))*over;
+  else scale=Math.exp(K*(p-L.fillP))*over;
+  var iw=L.img.naturalWidth, ih=L.img.naturalHeight, asp=iw/ih;
+  /* globe: whole sphere in frame at p=0; everything else covers */
+  var w0=L.globe?(W<H?0.92:0.80)*Math.min(W,H):Math.max(W,H*asp), h0=w0/asp;
+  var w=w0*scale, h=h0*scale;
+  var tx=T[0]*W-L.fx*w, ty=T[1]*H-L.fy*h;
+  if(L.settle){ /* ease from door-aligned framing to the exact landing framing */
+    var a=1-seg(p,0.94,0.998);
+    tx=lerp((W-w)/2,tx,a); ty=lerp((H-h)/2,ty,a);
+  }
+  var blur=layerBlur(L,p);
+  var covers=tx<=-2&&ty<=-2&&tx+w>=W+2&&ty+h>=H+2;
+  ctx.globalAlpha=alpha;
+  if(L.feather&&!covers){
+    /* feathered emergence: the layer dissolves into the one beneath
+       instead of showing a rectangular photo edge */
+    mctx.setTransform(1,0,0,1,0,0);
+    mctx.clearRect(0,0,mask.width,mask.height);
+    mctx.setTransform(DPR,0,0,DPR,0,0);
+    mctx.globalCompositeOperation="source-over";
+    mctx.globalAlpha=1;
+    mctx.filter=blur>0.7?"blur("+blur.toFixed(1)+"px)":"none";
+    drawCrop(mctx,L.img,tx,ty,w,h,blur*2+4);
+    mctx.filter="none";
+    mctx.globalCompositeOperation="destination-in";
+    mctx.save();
+    mctx.translate(tx+w/2,ty+h/2);
+    mctx.scale(w/2,h/2);
+    var gr=mctx.createRadialGradient(0,0,0,0,0,1);
+    gr.addColorStop(0,"rgba(0,0,0,1)");
+    gr.addColorStop(0.55,"rgba(0,0,0,1)");
+    gr.addColorStop(0.80,"rgba(0,0,0,0.55)");
+    gr.addColorStop(1,"rgba(0,0,0,0)");
+    mctx.fillStyle=gr;
+    mctx.fillRect(-1,-1,2,2);
+    mctx.restore();
+    mctx.globalCompositeOperation="source-over";
+    ctx.drawImage(mask,0,0,W,H);
+  }else{
+    ctx.filter=blur>0.7?"blur("+blur.toFixed(1)+"px)":"none";
+    drawCrop(ctx,L.img,tx,ty,w,h,blur*2+4);
+    ctx.filter="none";
+  }
+  ctx.globalAlpha=1;
+}
+function drawPuffs(puffs,q,T,maxAlpha){
+  if(q<=0||q>=1)return;
+  var R=Math.max(W,H);
+  puffs.forEach(function(pf){
+    var lq=clamp(q*1.28-pf.delay);
+    if(lq<=0||lq>=1)return;
+    var rad=(0.04+Math.pow(lq,1.6)*1.30)*R*pf.dist;
+    var x=T[0]*W+Math.cos(pf.ang)*rad, y=T[1]*H+Math.sin(pf.ang)*rad*0.72;
+    var size=(0.24+lq*1.25)*W*pf.size;
+    ctx.globalAlpha=Math.sin(lq*Math.PI)*maxAlpha;
+    ctx.drawImage(cloudSprites[pf.spr],x-size/2,y-size*0.32,size,size*0.64);
+  });
+  ctx.globalAlpha=1;
+}
+var BGKEYS=[[0,0,1,5],[0.18,4,10,18],[0.35,16,34,40],[0.7,30,48,42],[1,46,52,44]];
+/* starfield for the opening: outside the atmosphere */
+var stars=[];
+(function(){
+  var rnd=987654321;
+  function rand(){rnd=(rnd*16807)%2147483647;return rnd/2147483647;}
+  for(var i=0;i<260;i++)stars.push({x:rand(),y:rand(),r:0.4+rand()*1.3,a:0.35+rand()*0.65,ph:rand()*7});
+})();
+function bgColor(p){
+  for(var i=1;i<BGKEYS.length;i++){
+    if(p<=BGKEYS[i][0]){
+      var a=BGKEYS[i-1],b=BGKEYS[i],t=(p-a[0])/(b[0]-a[0]);
+      return "rgb("+Math.round(lerp(a[1],b[1],t))+","+Math.round(lerp(a[2],b[2],t))+","+Math.round(lerp(a[3],b[3],t))+")";
+    }
+  }
+  return "rgb(46,52,44)";
+}
+
+/* ---------- HUD: Hoehe, Ort, Pin (sprachneutral) ---------- */
+var lastPlace="";
+function hudUpdate(p,T){
+  var alt=36000*Math.exp(-K*p); /* km, deckt sich mit dem Zoomfaktor */
+  hudAlt.textContent="ALT "+(alt>=10?Math.round(alt).toLocaleString("de-DE")+" km":alt>=1?alt.toFixed(1).replace(".",",")+" km":Math.max(60,Math.round(alt*1000/10)*10)+" m");
+  var place=p<0.12?"TERRA":p<0.30?"EUROPA":p<0.46?"ALPES":p<0.62?"BODENSEE":p<0.80?"RADOLFZELL":"RADOLFZELL · FLINKFIXER";
+  if(place!==lastPlace){hudPlace.textContent=place;lastPlace=place;}
+  hudWrap.style.opacity=seg(p,0.02,0.08);
+  pinEl.style.left=(T[0]*W)+"px"; pinEl.style.top=(T[1]*H)+"px";
+  pinEl.style.opacity=seg(p,0.74,0.84);
+}
+/* ---------- the shot ---------- */
+function render(p,now,speed){
+  var T=targetAt(p), R=Math.max(W,H);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.globalAlpha=1; ctx.filter="none";
+  ctx.fillStyle=bgColor(p);
+  ctx.fillRect(0,0,W,H);
+  ctx.save();
+  /* a whisper of roll leaving orbit, then north-up satellite flight,
+     settling level indoors */
+  var roll=gentle?0:(-1.1*bell(p,0.03,0.30))*Math.PI/180;
+  ctx.translate(W/2,H/2); ctx.rotate(roll); ctx.scale(1.03,1.03); ctx.translate(-W/2,-H/2);
+
+  /* stars, rushing outward as the camera leaves deep space */
+  var starA=1-seg(p,0.10,0.23);
+  if(starA>0.01){
+    var spread=1+2.6*smooth(seg(p,0,0.20));
+    ctx.fillStyle="#ffffff";
+    for(var si2=0;si2<stars.length;si2++){
+      var st2=stars[si2];
+      var sx=W/2+(st2.x-0.5)*W*spread, sy=H/2+(st2.y-0.5)*H*spread;
+      if(sx<-4||sx>W+4||sy<-4||sy>H+4)continue;
+      ctx.globalAlpha=starA*st2.a*(gentle?1:0.75+0.25*Math.sin(now*0.002+st2.ph));
+      ctx.beginPath(); ctx.arc(sx,sy,st2.r,0,7); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  /* atmosphere glow hugging the limb of the sphere */
+  var glowA=1-seg(p,0.13,0.24);
+  if(glowA>0.01){
+    var rd=0.462*(W<H?0.92:0.80)*Math.min(W,H)*Math.exp(K*p)*1.04;
+    var ag=ctx.createRadialGradient(T[0]*W,T[1]*H,rd*0.88,T[0]*W,T[1]*H,rd*1.24);
+    ag.addColorStop(0,"rgba(90,160,255,0)");
+    ag.addColorStop(0.42,"rgba(110,180,255,"+(0.30*glowA)+")");
+    ag.addColorStop(1,"rgba(90,160,255,0)");
+    ctx.fillStyle=ag;
+    ctx.fillRect(T[0]*W-rd*1.3,T[1]*H-rd*1.3,rd*2.6,rd*2.6);
+  }
+
+  for(var i=0;i<LAYERS.length;i++)drawLayer(LAYERS[i],p,T);
+
+  /* soft bloom while crossing the atmosphere */
+  var bloom=bell(p,0.10,0.32);
+  if(bloom>0.01){
+    var bg=ctx.createRadialGradient(T[0]*W,T[1]*H,0,T[0]*W,T[1]*H,R*0.75);
+    bg.addColorStop(0,"rgba(255,226,180,"+(0.30*bloom)+")");
+    bg.addColorStop(1,"rgba(255,226,180,0)");
+    ctx.fillStyle=bg; ctx.fillRect(-W*0.1,-H*0.1,W*1.2,H*1.2);
+  }
+  /* atmosphere wash: the frame brightens inside the cloud deck,
+     then clears over Europe */
+  var wash=seg(p,0.14,0.21)*(1-seg(p,0.23,0.37));
+  if(wash>0.01){
+    var wg=ctx.createLinearGradient(0,-H*0.1,0,H*1.1);
+    wg.addColorStop(0,"rgba(168,205,240,"+(0.50*wash)+")");
+    wg.addColorStop(0.45,"rgba(255,240,214,"+(0.55*wash)+")");
+    wg.addColorStop(1,"rgba(255,255,255,"+(0.60*wash)+")");
+    ctx.fillStyle=wg; ctx.fillRect(-W*0.1,-H*0.1,W*1.2,H*1.2);
+  }
+  /* clouds rushing past the lens */
+  drawPuffs(deckPuffs,seg(p,0.12,0.36),T,gentle?0.16:0.42);
+  drawPuffs(hazePuffs,seg(p,0.36,0.55),T,gentle?0.05:0.12);
+
+  /* speed streaks while the camera is moving fast */
+  if(!gentle&&p>0.04&&p<0.90){
+    var sa=clamp((speed-0.0011)*260,0,0.30);
+    if(sa>0.01){
+      ctx.strokeStyle="#ffffff"; ctx.lineWidth=1.4; ctx.lineCap="round";
+      var sf=clamp(speed/0.0016,0,1.6);
+      streaks.forEach(function(st){
+        var ph=(now*0.00035*(0.6+st.seed)+st.seed*7)%1;
+        var rad=(0.06+ph*0.85)*R*0.62;
+        var x=T[0]*W+Math.cos(st.ang)*rad, y=T[1]*H+Math.sin(st.ang)*rad*0.8;
+        var len=(14+ph*55)*sf;
+        ctx.globalAlpha=(1-ph)*sa*0.32;
+        ctx.beginPath(); ctx.moveTo(x,y);
+        ctx.lineTo(x+Math.cos(st.ang)*len,y+Math.sin(st.ang)*len*0.8); ctx.stroke();
+      });
+      ctx.globalAlpha=1;
+    }
+  }
+  /* glass flash as the camera passes through the balcony door */
+  var glass=bell(p,0.928,0.968);
+  if(glass>0.01){
+    var gg=ctx.createRadialGradient(T[0]*W,T[1]*H,0,T[0]*W,T[1]*H,R*0.62);
+    gg.addColorStop(0,"rgba(255,255,255,"+(0.34*glass)+")");
+    gg.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle=gg; ctx.fillRect(-W*0.1,-H*0.1,W*1.2,H*1.2);
+    ctx.save();
+    ctx.translate(T[0]*W,T[1]*H); ctx.rotate(-0.5);
+    var off=lerp(-W*0.7,W*0.7,seg(p,0.928,0.968));
+    var lg=ctx.createLinearGradient(off-W*0.22,0,off+W*0.22,0);
+    lg.addColorStop(0,"rgba(255,255,255,0)");
+    lg.addColorStop(0.5,"rgba(255,255,255,"+(0.20*glass)+")");
+    lg.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle=lg; ctx.fillRect(-W,-H,W*2,H*2);
+    ctx.restore();
+  }
+  ctx.restore();
+
+  /* film finish: vignette + grain */
+  ctx.fillStyle=vignette; ctx.fillRect(0,0,W,H);
+  if(!gentle&&noisePat){
+    ctx.save();
+    ctx.globalAlpha=0.02;
+    ctx.translate(-(Math.random()*140),-(Math.random()*140));
+    ctx.fillStyle=noisePat;
+    ctx.fillRect(0,0,W+140,H+140);
+    ctx.restore();
+    ctx.globalAlpha=1;
+  }
+
+  /* logo holds over the sphere, then the camera flies through it */
+  var lo=1-seg(p,0.075,0.165);
+  biglogo.style.opacity=lo;
+  biglogo.style.visibility=lo<0.01?"hidden":"visible";
+  if(lo>=0.01){
+    var lt=smooth(seg(p,0.05,0.165));
+    biglogo.style.transform=gentle?"none":"scale("+lerp(1,1.5,lt)+") translateY("+lerp(0,-30,lt)+"px)";
+    biglogo.style.filter=gentle?"none":"blur("+(lt*6).toFixed(1)+"px)";
+  }
+  /* imagery credit while satellite layers are on screen */
+  credit.style.opacity=seg(p,0.09,0.15);
+  hudUpdate(p,T);
+  skip.style.opacity=1-seg(p,P_END-0.03,P_END);
+  skip.style.pointerEvents=p>P_END-0.01?"none":"auto";
+}
+
+/* ---------- cinematic timing: hold on the sphere, accelerate
+   through the atmosphere, steady satellite dive, easing down as
+   the rooftop, building and interior approach ---------- */
+var DUR=14500;
+var VKEYS=gentle?[[0,1],[14.5,1]]
+  :[[0,0.07],[1.5,0.10],[2.7,0.78],[4.0,1.50],[6.0,1.32],[8.2,1.14],[10.5,0.95],[12.2,0.55],[13.6,0.22],[14.5,0.05]];
+function velAt(t){
+  for(var i=1;i<VKEYS.length;i++){
+    if(t<=VKEYS[i][0]){
+      var a=VKEYS[i-1],b=VKEYS[i];
+      return lerp(a[1],b[1],smooth((t-a[0])/(b[0]-a[0])));
+    }
+  }
+  return VKEYS[VKEYS.length-1][1];
+}
+var SAMPLES=800, table=[0];
+(function(){
+  var acc=0, prev=velAt(0);
+  for(var i=1;i<=SAMPLES;i++){
+    var t=i/SAMPLES*DUR/1000, v=velAt(t);
+    acc+=(prev+v)/2*(DUR/1000/SAMPLES); prev=v;
+    table.push(acc);
+  }
+  for(var j=0;j<=SAMPLES;j++)table[j]/=acc;
+})();
+function pAt(tMs){
+  var x=clamp(tMs/DUR)*SAMPLES, i=Math.min(SAMPLES-1,Math.floor(x));
+  return lerp(table[i],table[i+1],x-i)*P_END;
+}
+function tAt(p){
+  p=clamp(p/P_END);
+  var lo=0,hi=SAMPLES;
+  while(lo<hi){var mid=(lo+hi)>>1; if(table[mid]<p)lo=mid+1; else hi=mid;}
+  var i=Math.max(1,lo), span=table[i]-table[i-1]||1;
+  return (i-1+(p-table[i-1])/span)/SAMPLES*DUR;
+}
+
+/* ---------- playback ---------- */
+var t=0,p=0,lastP=0,playing=false,finished=false,endAt=0,pauseUntil=0;
+var rafId=null,lastNow=performance.now(),posterOff=false;
+function firstFrame(){
+  if(posterOff)return;
+  render(p,performance.now(),0);
+  posterOff=true;
+  poster.classList.add("off");
+}
+function loop(now){
+  if(finished)return;
+  var dt=Math.min(60,now-lastNow); /* cap: backgrounded tabs resume, never skip ahead */
+  lastNow=now;
+  if(playing&&now>=pauseUntil){
+    t=Math.min(DUR,t+dt);
+    p=pAt(t);
+  }
+  var speed=Math.abs(p-lastP); lastP=p;
+  render(p,now,speed);
+  if(p>=P_END-0.0008){
+    if(!endAt)endAt=now+1900; /* Pin und Ortsname kurz halten, dann in die Seite ueberblenden */
+    else if(now>=endAt){finish();return;}
+  }else endAt=0;
+  rafId=requestAnimationFrame(loop);
+}
+function startLoop(){
+  if(rafId!==null)cancelAnimationFrame(rafId);
+  lastNow=performance.now();
+  rafId=requestAnimationFrame(loop);
+}
+function finish(){
+  if(finished)return;
+  finished=true; playing=false;
+  try{sessionStorage.setItem("ffIntroSeen","1");}catch(e){}
+  intro.classList.add("gone");
+  revealContent();
+  scrollTo(0,0);
+  setTimeout(function(){
+    intro.classList.add("hidden");
+    if(rafId!==null)cancelAnimationFrame(rafId);
+    rafId=null;
+  },700);
+}
+function restart(){
+  finished=false; t=0; p=0; lastP=0; endAt=0; pauseUntil=0;
+  intro.classList.remove("hidden","gone");
+  document.body.classList.remove("intro-done");
+  document.documentElement.classList.add("intro-lock");
+  scrollTo(0,0);
+  sizeCanvas();
+  render(0,performance.now(),0);
+  playing=true;
+  startLoop();
+}
+/* Scrubbing pauses the shot briefly, then it resumes on its own —
+   a touch or wheel tick can never cancel the intro for good. */
+function scrubTo(np,pauseMs){
+  if(finished)return;
+  p=clamp(np,0,P_END); t=tAt(p); endAt=0;
+  pauseUntil=performance.now()+(pauseMs||2500);
+  if(!playing)playing=true;
+}
+intro.addEventListener("wheel",function(e){
+  if(finished)return;
+  e.preventDefault();
+  var d=e.deltaY*(e.deltaMode===1?16:1);
+  if(p>=P_END-0.002&&d>0){finish();return;}
+  scrubTo(p+d*0.00032);
+},{passive:false});
+var lastTouchY=null;
+intro.addEventListener("touchstart",function(e){lastTouchY=e.touches[0].clientY;},{passive:true});
+intro.addEventListener("touchmove",function(e){
+  if(finished||lastTouchY===null||p>=P_END-0.002)return;
+  e.preventDefault();
+  var y=e.touches[0].clientY;
+  scrubTo(p+(lastTouchY-y)*0.0015);
+  lastTouchY=y;
+},{passive:false});
+addEventListener("keydown",function(e){
+  if(finished)return;
+  if(e.key==="Escape")finish();
+  else if(e.key==="ArrowDown"||e.key==="PageDown"||e.key===" "){e.preventDefault();scrubTo(p+0.05);}
+  else if(e.key==="ArrowUp"||e.key==="PageUp"){e.preventDefault();scrubTo(p-0.05);}
+});
+addEventListener("resize",function(){sizeCanvas(); if(!finished)render(p,performance.now(),0);});
+skip.addEventListener("click",finish);
+document.querySelectorAll('header a[href^="#"]').forEach(function(a){
+  a.addEventListener("click",function(){if(!finished)finish();});
+});
+window.__ffRestart=restart;
+/* frame-accurate seek, used to verify the shot has no cuts */
+window.__ffSeek=function(np){
+  if(finished){
+    finished=false;
+    intro.classList.remove("hidden","gone");
+    document.documentElement.classList.add("intro-lock");
+    sizeCanvas(); startLoop();
+  }
+  p=clamp(np,0,P_END); t=tAt(p); lastP=p; endAt=0;
+  playing=false; pauseUntil=Infinity;
+  render(p,performance.now(),0.0016);
+  return p;
+};
+window.__ffPlay=function(){playing=true; pauseUntil=0; if(!finished)startLoop();};
+
+/* First frame is the whole spherical Earth + logo in black space.
+   The flight starts once the globe is actually visible — or after
+   1.6s at the latest — so a slow connection can't make the user
+   miss the opening; the slow opening velocity then holds the
+   sphere in frame before the dive accelerates. */
+render(0,performance.now(),0);
+if(LAYERS[0].loaded)firstFrame();
+startLoop();
+var started=false;
+function begin(){
+  if(started||finished)return;
+  started=true; playing=true; pauseUntil=0;
+}
+if(LAYERS[0].loaded)setTimeout(begin,250);
+else{
+  LAYERS[0].img.addEventListener("load",function(){setTimeout(begin,150);});
+  LAYERS[0].img.addEventListener("error",begin);
+  setTimeout(begin,1600);
+}
+}
+})();
+
+/* Skip-Beschriftung je Sprache + Replay-Knopf (auch wenn das Intro uebersprungen wurde) */
+(function(){
+var TX={de:"Intro überspringen →",en:"Skip intro →",tr:"Girişi atla →",ar:"تخطي المقدمة ←",fa:"رد کردن مقدمه ←",ru:"Пропустить вступление →",uk:"Пропустити вступ →",pl:"Pomiń intro →",ro:"Sari peste intro →",it:"Salta l’intro →",bg:"Пропусни интрото →"};
+var sk=document.getElementById("skip");
+function lang(){var l=document.documentElement.lang;return TX[l]?l:"de";}
+function apply(){if(sk)sk.textContent=TX[lang()];}
+apply();var ls=document.getElementById("lang");if(ls)ls.addEventListener("change",function(){setTimeout(apply,0);});
+document.querySelectorAll(".replay-btn").forEach(function(b){b.addEventListener("click",function(){
+ if(window.__ffRestart){window.__ffRestart();}
+ else{try{sessionStorage.removeItem("ffIntroSeen");}catch(e){} history.replaceState(null,"",location.pathname); location.reload();}
+});});
 })();
 </script>
+<script>setTimeout(function(){if(!window.__ffIntro&&!document.body.classList.contains("intro-done")){var i=document.getElementById("intro");if(i)i.style.display="none";document.body.classList.add("intro-done");document.documentElement.classList.remove("intro-lock");}},4000);</script>
 </body>
 </html>
